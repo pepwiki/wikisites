@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 
-const ARTICLES_DIR = '/home/wyatt/dev/src/forgejo.wyattau.com/KP/wikisites/packages/encp/src/content/articles';
+const ARTICLES_DIR = path.join(REPO_ROOT, 'packages/encp/src/content/articles';
 
 // Map of article slugs to proper descriptions
 const descriptions = {

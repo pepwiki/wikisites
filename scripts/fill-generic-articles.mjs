@@ -1,8 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 
-const WIKI_DIR = '/home/wyatt/dev/src/forgejo.wyattau.com/KP/wikisites/packages/wiki/src/content/peptides';
-const ENCP_DIR = '/home/wyatt/dev/src/forgejo.wyattau.com/KP/wikisites/packages/encp/src/content/articles';
+const WIKI_DIR = path.join(REPO_ROOT, 'packages/wiki/src/content/peptides';
+const ENCP_DIR = path.join(REPO_ROOT, 'packages/encp/src/content/articles';
 
 // Extract peptide data from wiki files
 function extractPeptideData(content, filename) {

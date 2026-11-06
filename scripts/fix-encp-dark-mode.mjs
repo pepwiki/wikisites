@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 
-const ENCP_DIR = '/home/wyatt/dev/src/forgejo.wyattau.com/KP/wikisites/packages/encp/src';
+const ENCP_DIR = path.join(REPO_ROOT, 'packages/encp/src';
 let fixed = 0;
 
 // Color replacement rules for dark mode

@@ -2,8 +2,9 @@
 
 import fs from 'fs';
 import path from 'path';
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 
-const ARTICLES_DIR = '/home/wyatt/dev/src/forgejo.wyattau.com/KP/wikisites/packages/encp/src/content/articles';
+const ARTICLES_DIR = path.join(REPO_ROOT, 'packages/encp/src/content/articles';
 
 const issues = [];
 const stats = {
@@ -146,7 +147,7 @@ const report = {
 };
 
 fs.writeFileSync(
-  '/home/wyatt/dev/src/forgejo.wyattau.com/KP/wikisites/.specs/07_docs_verification/encp-audit-report.json',
+  path.join(REPO_ROOT, '.specs/07_docs_verification/encp-audit-report.json',
   JSON.stringify(report, null, 2)
 );
 
