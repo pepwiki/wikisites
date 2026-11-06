@@ -1,0 +1,54 @@
+{
+  "name": "Peptide Supermarket",
+  "slug": "peptide-supermarket",
+  "url": "https://peptidesupermarket.com",
+  "country": "Unknown",
+  "shipping": { "regions": [], "usDomestic": null },
+  "claims": [
+    {
+      "label": "Indexing status",
+      "value": "Listed for coverage; no independent findings recorded yet. Storefront domain to be confirmed in verification batch #1.",
+      "source": "Encyclopeptide editorial queue",
+      "asOf": "2026-11-06"
+    }
+  ],
+  "testing": {
+    "labs": [],
+    "msIdentity": null,
+    "endotoxin": null,
+    "sterility": null,
+    "heavyMetals": null
+  },
+  "pricing": {
+    "referencePeptide": "BPC-157",
+    "pricePerMg": null,
+    "currency": "USD",
+    "asOf": null,
+    "source": ""
+  },
+  "reviews": {
+    "platform": "trustpilot",
+    "score": null,
+    "count": null,
+    "asOf": null
+  },
+  "policies": { "refund": "unknown", "notes": "" },
+  "legalEntity": null,
+  "verification": {
+    "status": "unverified",
+    "rubric": null,
+    "score": null,
+    "grade": null,
+    "verifiedAt": null,
+    "changelog": [
+      {
+        "date": "2026-11-06",
+        "note": "Added to coverage queue. No findings recorded."
+      }
+    ]
+  },
+  "affiliate": { "participates": false, "disclosure": "" },
+  "relatedPeptides": ["bpc-157"],
+  "researchOnly": true,
+  "lastReviewed": "2026-11-06"
+}

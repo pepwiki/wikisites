@@ -1,0 +1,227 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How is a peptide provider graded?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Each provider is scored out of 10 on a fixed rubric. Certificates-of-analysis verification at the issuing laboratory is worth up to 3 points; lot traceability, COA library coverage, refund policy, claims honesty, and independent reviews are worth 1 point each; testing breadth adds up to 1.5 bonus points; documented problems carry penalties of −2 to −4 points.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can a provider pay for a better rank on Encyclopeptide?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Affiliate relationships are disclosed on each provider page but are not inputs to the rubric. No rank or grade can be purchased.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What counts as a verified certificate of analysis?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A published COA is 'confirmed' when the same lot, compound, and result appear in a record the testing laboratory itself hosts or publishes. Copies hosted only on the vendor's own site do not count as confirmed.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why do most providers show as unverified?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Verification is done in dated batches, lot by lot, and every result is published as it completes. A provider without a confirmed certificate sample receives no grade rather than a provisional one.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How can a provider contest a finding?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Providers can email the editorial address listed on the methodology page with evidence, such as lab reissues or corrected reports. Confirmed corrections are applied and logged in the provider's public review history with the date.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="How We Grade Peptide Providers: Full Methodology (2026)"
+  description="The complete Encyclopeptide provider grading rubric: COA verification at issuing labs, normalized price-per-mg, testing breadth, penalties, affiliate disclosure policy, and how to contest a finding."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+  <nav aria-label="Breadcrumb" class="text-sm text-slate-500 dark:text-slate-400 py-4">
+    <a href="/" class="hover:text-[#C9A84C]">Home</a>
+    <span class="mx-1">/</span>
+    <a href="/providers/" class="hover:text-[#C9A84C]">Providers</a>
+    <span class="mx-1">/</span>
+    <span class="text-slate-700 dark:text-slate-300">Methodology</span>
+  </nav>
+
+  <section class="pb-8">
+    <h1 class="text-3xl md:text-4xl font-bold text-[#0A1628] dark:text-slate-100 mb-4">
+      How We Grade Peptide Providers
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl">
+      Every provider is scored on the same 10-point rubric, in the same order, every time. A
+      provider cannot pay for a rank; scores come only from evidence we can check, and every point
+      traces to a dated, source-labeled finding printed on the provider's page.
+    </p>
+  </section>
+
+  <section class="pb-10" aria-labelledby="rubric-heading">
+    <h2 id="rubric-heading" class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4">
+      The rubric
+    </h2>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-sm min-w-[640px]">
+        <thead class="bg-slate-50 dark:bg-slate-900 text-left">
+          <tr>
+            <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Criterion</th>
+            <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Points</th>
+            <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300"
+              >How it is scored</th
+            >
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
+              >COA verification at issuing lab</td
+            >
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–3</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >3 if ≥90% of published COAs are confirmed in the issuing lab's own records; 2 for
+              50–89%; 1 for a spot-checked sample; 0 if none are checkable.</td
+            >
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
+              >Lot traceability</td
+            >
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >Reports carry lot numbers that match the lab record and the vial sold.</td
+            >
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
+              >COA library coverage</td
+            >
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >Share of currently sellable products that have a current certificate.</td
+            >
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">Refund policy</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >A real cash refund option, stated in terms we can quote.</td
+            >
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">Claims honesty</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >Claims consistent with its own reports, plus a named legal entity.</td
+            >
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
+              >Independent reviews</td
+            >
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >4.0+ rating from 50+ reviews on an independent platform, checked and dated by us.</td
+            >
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
+              >Testing breadth (bonus)</td
+            >
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1.5</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >+0.5 each: mass-spec identity, endotoxin/sterility, heavy metals — on current
+              reports.</td
+            >
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">Penalties</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">−2 to −4</td>
+            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+              >−4 altered COA; −2 COA attached to the wrong product; −2 published results below 90%
+              of label; −2 removed independent review profile.</td
+            >
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3">
+      Totals round to the nearest half point, floor 0. Grade bands: A 8–10, B 6–7, C 4–5, D 2–3, F
+      0–1. Anything we could not check scores zero.
+    </p>
+  </section>
+
+  <section class="pb-10 max-w-3xl" aria-labelledby="process-heading">
+    <h2 id="process-heading" class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4">
+      Verification process
+    </h2>
+    <ol class="list-decimal pl-5 space-y-2 text-slate-600 dark:text-slate-400 text-sm">
+      <li>
+        <strong>Queue</strong> — providers enter a dated verification batch. The queue order is published;
+        sponsorship does not change it.
+      </li>
+      <li>
+        <strong>Collect</strong> — every certificate a provider publishes is inventoried: compound, lot,
+        lab, report ID, URL.
+      </li>
+      <li>
+        <strong>Confirm</strong> — each certificate is checked against the issuing laboratory's own portal
+        or records. Vendor-hosted copies alone never count.
+      </li>
+      <li>
+        <strong>Score</strong> — the rubric is applied; the score, grade, and per-criterion evidence are
+        published together.
+      </li>
+      <li>
+        <strong>Re-check</strong> — verified providers are re-checked on a fixed cadence, and every change
+        is logged in the provider's public review history.
+      </li>
+    </ol>
+  </section>
+
+  <section class="pb-10 max-w-3xl" aria-labelledby="disclosure-heading">
+    <h2
+      id="disclosure-heading"
+      class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4"
+    >
+      Disclosure &amp; contest policy
+    </h2>
+    <div class="space-y-3 text-slate-600 dark:text-slate-400 text-sm">
+      <p>
+        <strong>Affiliate relationships</strong> are disclosed on each provider page with a visible badge
+        in the comparison table. They are not inputs to the rubric, and the queue order is not for sale.
+        Kingston Peptides, the sponsor of this encyclopedia, is listed and held to the identical bar as
+        every other provider.
+      </p>
+      <p>
+        <strong>Corrections.</strong> Providers may contest findings by writing to
+        <a href="mailto:providers@encyclopeptide.com" class="text-[#C9A84C] hover:underline"
+          >providers@encyclopeptide.com</a
+        >
+        with evidence such as lab reissues or corrected reports. Confirmed corrections are applied and
+        logged publicly with the date. We do not remove findings; we correct them on the record.
+      </p>
+      <p>
+        <strong>Research-use only.</strong> This index covers laboratory research chemicals. Nothing here
+        is medical advice, and no product listed is approved for human consumption.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

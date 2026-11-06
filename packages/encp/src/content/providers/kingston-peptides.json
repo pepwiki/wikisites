@@ -1,0 +1,50 @@
+{
+  "name": "Kingston Peptides",
+  "slug": "kingston-peptides",
+  "url": "https://kingstonpeptides.com",
+  "country": "United States",
+  "shipping": { "regions": ["US"], "usDomestic": true },
+  "claims": [],
+  "testing": {
+    "labs": [],
+    "msIdentity": null,
+    "endotoxin": null,
+    "sterility": null,
+    "heavyMetals": null
+  },
+  "pricing": {
+    "referencePeptide": "BPC-157",
+    "pricePerMg": null,
+    "currency": "USD",
+    "asOf": null,
+    "source": ""
+  },
+  "reviews": {
+    "platform": "trustpilot",
+    "score": null,
+    "count": null,
+    "asOf": null
+  },
+  "policies": { "refund": "unknown", "notes": "" },
+  "legalEntity": null,
+  "verification": {
+    "status": "unverified",
+    "rubric": null,
+    "score": null,
+    "grade": null,
+    "verifiedAt": null,
+    "changelog": [
+      {
+        "date": "2026-11-06",
+        "note": "Indexed. Disclosure: Kingston Peptides is the sponsor of this encyclopedia. It is held to the identical verification bar as every other provider; no grade is assigned until its COAs are confirmed at issuing labs."
+      }
+    ]
+  },
+  "affiliate": {
+    "participates": true,
+    "disclosure": "Kingston Peptides sponsors Encyclopeptide. Outbound links may be monetized. Its listing is scored by the same rubric and no rank can be purchased."
+  },
+  "relatedPeptides": ["bpc-157", "oxytocin", "semaglutide"],
+  "researchOnly": true,
+  "lastReviewed": "2026-11-06"
+}

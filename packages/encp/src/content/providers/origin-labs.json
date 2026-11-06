@@ -1,0 +1,60 @@
+{
+  "name": "Origin Labs",
+  "slug": "origin-labs",
+  "url": "https://originlabs.com",
+  "country": "United States",
+  "shipping": { "regions": ["US"], "usDomestic": null },
+  "claims": [
+    {
+      "label": "Third-party index score",
+      "value": "89.1/100 — rank 1 of 58 indexed vendors, on 25 third-party certificates from ILS Laboratories",
+      "source": "pepindex.org best-peptide-vendors",
+      "asOf": "2026-11-05"
+    },
+    {
+      "label": "Reference pricing",
+      "value": "BPC-157 at $2.50/mg (per PepIndex comparison table)",
+      "source": "pepindex.org",
+      "asOf": "2026-11-05"
+    }
+  ],
+  "testing": {
+    "labs": ["ILS Laboratories"],
+    "msIdentity": null,
+    "endotoxin": null,
+    "sterility": null,
+    "heavyMetals": null
+  },
+  "pricing": {
+    "referencePeptide": "BPC-157",
+    "pricePerMg": 2.5,
+    "currency": "USD",
+    "asOf": "2026-11-05",
+    "source": "pepindex.org"
+  },
+  "reviews": {
+    "platform": "trustpilot",
+    "score": null,
+    "count": null,
+    "asOf": null
+  },
+  "policies": { "refund": "unknown", "notes": "" },
+  "legalEntity": null,
+  "verification": {
+    "status": "unverified",
+    "rubric": null,
+    "score": null,
+    "grade": null,
+    "verifiedAt": null,
+    "changelog": [
+      {
+        "date": "2026-11-06",
+        "note": "Indexed with source-labeled third-party findings. Own lab verification pending (batch #1)."
+      }
+    ]
+  },
+  "affiliate": { "participates": false, "disclosure": "" },
+  "relatedPeptides": ["bpc-157", "ipamorelin"],
+  "researchOnly": true,
+  "lastReviewed": "2026-11-06"
+}

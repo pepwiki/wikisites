@@ -1,0 +1,265 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { gradeFromScore, type Provider } from "@wikisites/shared";
+
+export async function getStaticPaths() {
+  const providers = await getCollection("providers");
+  return providers.map((p) => ({
+    params: { slug: p.id },
+    props: { provider: p.data },
+  }));
+}
+
+const { provider } = Astro.props;
+const d = provider as Provider;
+
+const fmtDate = (date: Date | null | undefined) => (date ? date.toISOString().slice(0, 10) : "—");
+
+const grade = d.verification.grade ?? gradeFromScore(d.verification.score);
+
+// Resolve related encyclopedia articles that actually exist.
+const allArticles = await getCollection("articles");
+const articleIndex = new Map(allArticles.map((a) => [a.id, a]));
+const related = d.relatedPeptides
+  .map((slug) => articleIndex.get(slug))
+  .filter((a) => a !== undefined)
+  .slice(0, 6);
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://encyclopeptide.com/" },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Providers",
+      item: "https://encyclopeptide.com/providers/",
+    },
+    { "@type": "ListItem", position: 3, name: d.name },
+  ],
+};
+
+// Product+review schema is added only once a grade exists — schema must not
+// describe findings the page does not contain.
+---
+
+<BaseLayout
+  title={`${d.name} Review: COAs, Testing & Pricing (2026)`}
+  description={`${d.name} examined on verifiable evidence: COA verification at issuing labs, third-party testing, normalized price-per-mg, and dated review history. ${grade ? `Current grade: ${grade}.` : "Verification in progress."}`}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+
+  <nav aria-label="Breadcrumb" class="text-sm text-slate-500 dark:text-slate-400 py-4">
+    <a href="/" class="hover:text-[#C9A84C]">Home</a>
+    <span class="mx-1">/</span>
+    <a href="/providers/" class="hover:text-[#C9A84C]">Providers</a>
+    <span class="mx-1">/</span>
+    <span class="text-slate-700 dark:text-slate-300">{d.name}</span>
+  </nav>
+
+  <section class="pb-8">
+    <div class="flex flex-wrap items-center gap-3 mb-3">
+      <h1 class="text-3xl md:text-4xl font-bold text-[#0A1628] dark:text-slate-100">
+        {d.name} Review: COAs, Testing &amp; Pricing
+      </h1>
+      {
+        grade ? (
+          <span
+            class="inline-flex w-10 h-10 items-center justify-center rounded-full font-bold text-lg text-white bg-teal-600"
+            aria-label={`Grade ${grade}`}
+          >
+            {grade}
+          </span>
+        ) : (
+          <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+            unverified — verification in progress
+          </span>
+        )
+      }
+    </div>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl mb-3">
+      {
+        grade
+          ? `${d.name} currently scores ${d.verification.score} of 10 on our rubric (grade ${grade}), verified ${fmtDate(d.verification.verifiedAt)}. The score is dominated by the share of its published certificates of analysis confirmed at the issuing laboratory's own records.`
+          : `${d.name} is indexed but not yet graded: Encyclopeptide's verification batch #1 has not confirmed its certificates of analysis at the issuing laboratories. Findings shown below are labeled with the exact source and date so you can weigh them yourself.`
+      }
+    </p>
+    <p class="text-sm text-slate-500 dark:text-slate-500">
+      Site: <a
+        href={d.url}
+        rel={d.affiliate.participates ? "sponsored noopener" : "nofollow noopener"}
+        target="_blank"
+        class="text-[#C9A84C] hover:underline">{d.url.replace(/^https?:\/\//, "")}</a
+      >
+      · Country: {d.country}
+      · Last reviewed: {fmtDate(d.lastReviewed)}
+    </p>
+    {
+      d.affiliate.participates && d.affiliate.disclosure && (
+        <aside class="mt-4 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/30 p-3 text-sm text-amber-900 dark:text-amber-200">
+          <strong>Affiliate disclosure:</strong> {d.affiliate.disclosure}
+        </aside>
+      )
+    }
+  </section>
+
+  <section class="pb-10" aria-labelledby="findings-heading">
+    <h2
+      id="findings-heading"
+      class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4"
+    >
+      Recorded findings
+    </h2>
+    {
+      d.claims.length === 0 ? (
+        <p class="text-slate-600 dark:text-slate-400">
+          No independent findings recorded yet. This provider enters the verification queue in batch
+          #1; nothing is asserted until it can be checked.
+        </p>
+      ) : (
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-sm min-w-[640px]">
+            <thead class="bg-slate-50 dark:bg-slate-900 text-left">
+              <tr>
+                <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Finding</th>
+                <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Detail</th>
+                <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Source</th>
+                <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">As of</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              {d.claims.map((c) => (
+                <tr>
+                  <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">
+                    {c.label}
+                  </td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-400">{c.value}</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-400">{c.source}</td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-400">{fmtDate(c.asOf)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    <p class="text-xs text-slate-500 dark:text-slate-500 mt-2">
+      Third-party findings are attributed to their publishers and were not re-verified by
+      Encyclopeptide. Our own verification replaces this table as batches complete.
+    </p>
+  </section>
+
+  <section class="pb-10 grid grid-cols-1 md:grid-cols-2 gap-6" aria-labelledby="detail-heading">
+    <h2 id="detail-heading" class="sr-only">Provider details</h2>
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+      <h3 class="font-semibold text-slate-800 dark:text-slate-200 mb-3">Third-party testing</h3>
+      <dl class="text-sm space-y-1.5 text-slate-600 dark:text-slate-400">
+        <div class="flex justify-between gap-4">
+          <dt>Labs referenced</dt><dd>
+            {d.testing.labs.length > 0 ? d.testing.labs.join(", ") : "—"}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Mass-spec identity on reports</dt><dd>
+            {d.testing.msIdentity === null ? "unchecked" : d.testing.msIdentity ? "yes" : "no"}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Endotoxin testing</dt><dd>
+            {d.testing.endotoxin === null ? "unchecked" : d.testing.endotoxin ? "yes" : "no"}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Sterility testing</dt><dd>
+            {d.testing.sterility === null ? "unchecked" : d.testing.sterility ? "yes" : "no"}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Heavy-metals testing</dt><dd>
+            {d.testing.heavyMetals === null ? "unchecked" : d.testing.heavyMetals ? "yes" : "no"}
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+      <h3 class="font-semibold text-slate-800 dark:text-slate-200 mb-3">
+        Certificates &amp; pricing
+      </h3>
+      <dl class="text-sm space-y-1.5 text-slate-600 dark:text-slate-400">
+        <div class="flex justify-between gap-4">
+          <dt>COAs published</dt><dd>{d.coa.published ?? "—"}</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Confirmed at issuing lab</dt><dd>{d.coa.confirmedAtLab ?? "pending"}</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>BPC-157 price</dt><dd>
+            {
+              d.pricing.pricePerMg !== null
+                ? `$${d.pricing.pricePerMg.toFixed(2)}/mg (${d.pricing.currency})`
+                : "pending"
+            }
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Refund policy</dt><dd>{d.policies.refund}</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Named legal entity</dt><dd>{d.legalEntity ?? "not identified"}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {
+    d.verification.changelog.length > 0 && (
+      <section class="pb-10" aria-labelledby="changelog-heading">
+        <h2
+          id="changelog-heading"
+          class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-3"
+        >
+          Review history
+        </h2>
+        <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-5">
+          {d.verification.changelog.map((c) => (
+            <li>
+              <time datetime={c.date.toISOString().slice(0, 10)}>{fmtDate(c.date)}</time> — {c.note}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="pb-10" aria-labelledby="related-heading">
+        <h2
+          id="related-heading"
+          class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-3"
+        >
+          Related encyclopedia entries
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {related.map((a) => (
+            <a
+              href={`/articles/${a!.id}/`}
+              class="px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"
+            >
+              {a!.data.title}
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <aside
+    class="mb-12 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/30 p-4 text-sm text-amber-900 dark:text-amber-200"
+  >
+    <strong>Research-use only.</strong> Materials sold by {d.name} are laboratory research chemicals,
+    not medicines or supplements, and are not for human or veterinary use.
+  </aside>
+</BaseLayout>

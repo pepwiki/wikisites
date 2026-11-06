@@ -1,0 +1,271 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { gradeFromScore, type Provider } from "@wikisites/shared";
+
+const providers = (await getCollection("providers")) as {
+  id: string;
+  data: Provider;
+}[];
+
+// Verified first, then by review count desc, then alphabetical.
+const ranked = [...providers].sort((a, b) => {
+  const av = a.data.verification.score ?? -1;
+  const bv = b.data.verification.score ?? -1;
+  if (av !== bv) return bv - av;
+  const ar = a.data.reviews.count ?? 0;
+  const br = b.data.reviews.count ?? 0;
+  if (ar !== br) return br - ar;
+  return a.data.name.localeCompare(b.data.name);
+});
+
+const fmtDate = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : "—");
+
+const itemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Peptide Provider Comparison — Evidence-Graded Supplier Index",
+  numberOfItems: ranked.length,
+  itemListElement: ranked.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: p.data.name,
+    url: `https://encyclopeptide.com/providers/${p.id}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Peptide Provider Comparison: Evidence-Graded Supplier Index (2026)"
+  description="Compare research-peptide providers on verifiable evidence: certificates of analysis confirmed at issuing labs, normalized price-per-mg, testing breadth, and review history. Every finding dated and sourced."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />
+
+  <section class="py-10">
+    <p class="text-sm font-medium text-[#C9A84C] uppercase tracking-wider mb-2">Providers</p>
+    <h1 class="text-4xl font-bold text-[#0A1628] dark:text-slate-100 mb-4">
+      Peptide Provider Comparison — Evidence-Graded Supplier Index
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl mb-4">
+      This index compares research-peptide suppliers on what can be checked, not what is claimed:
+      certificates of analysis confirmed at the issuing laboratory's own records, prices normalized
+      to dollars-per-milligram of a reference peptide, third-party testing breadth, and dated review
+      history. Every finding is labeled with its source and date; vendor claims are marked as vendor
+      claims.
+    </p>
+    <p class="text-base text-slate-500 dark:text-slate-500 max-w-3xl mb-2">
+      <strong>Verification status:</strong> batch #1 is in progress. Providers below carry source-labeled
+      third-party findings while our own lab verification runs. No provider has a grade yet — grades appear
+      only after certificates are confirmed at the issuing lab, and no rank can be purchased.
+    </p>
+    <a href="/providers/methodology/" class="text-sm font-medium text-[#C9A84C] hover:underline"
+      >Read the full grading methodology →</a
+    >
+  </section>
+
+  <section class="pb-12" aria-labelledby="comparison-heading">
+    <h2
+      id="comparison-heading"
+      class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4"
+    >
+      All providers compared
+    </h2>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-sm min-w-[720px]" id="provider-table">
+        <thead class="bg-slate-50 dark:bg-slate-900 text-left">
+          <tr>
+            <th
+              class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300 sortable"
+              data-key="name">Provider</th
+            >
+            <th
+              class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300 sortable"
+              data-key="grade">Grade</th
+            >
+            <th
+              class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300 sortable"
+              data-key="coa">COAs confirmed at lab</th
+            >
+            <th
+              class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300 sortable"
+              data-key="ppm">BPC-157 $/mg</th
+            >
+            <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300"
+              >Third-party labs</th
+            >
+            <th
+              class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300 sortable"
+              data-key="reviews">Reviews</th
+            >
+            <th
+              class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300 sortable"
+              data-key="reviewed">Last reviewed</th
+            >
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+          {
+            ranked.map((p) => {
+              const d = p.data;
+              const grade = d.verification.grade ?? gradeFromScore(d.verification.score);
+              const coa =
+                d.coa.confirmedAtLab !== null && d.coa.published !== null
+                  ? `${d.coa.confirmedAtLab}/${d.coa.published}`
+                  : "pending";
+              return (
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/60">
+                  <td class="px-4 py-3" data-value={d.name}>
+                    <a
+                      href={`/providers/${p.id}/`}
+                      class="font-medium text-[#0A1628] dark:text-slate-100 hover:text-[#C9A84C] hover:underline"
+                    >
+                      {d.name}
+                    </a>
+                    {d.affiliate.participates && (
+                      <span class="ml-2 text-xs px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
+                        affiliate
+                      </span>
+                    )}
+                  </td>
+                  <td class="px-4 py-3" data-value={grade ?? "unverified"}>
+                    {grade ? (
+                      <span class="inline-flex w-7 h-7 items-center justify-center rounded-full font-bold text-white bg-teal-600">
+                        {grade}
+                      </span>
+                    ) : (
+                      <span class="text-slate-400 dark:text-slate-500">unverified</span>
+                    )}
+                  </td>
+                  <td
+                    class="px-4 py-3 text-slate-600 dark:text-slate-400"
+                    data-value={d.coa.confirmedAtLab ?? -1}
+                  >
+                    {coa}
+                  </td>
+                  <td
+                    class="px-4 py-3 text-slate-600 dark:text-slate-400"
+                    data-value={d.pricing.pricePerMg ?? -1}
+                  >
+                    {d.pricing.pricePerMg !== null
+                      ? `$${d.pricing.pricePerMg.toFixed(2)}`
+                      : "pending"}
+                  </td>
+                  <td class="px-4 py-3 text-slate-600 dark:text-slate-400">
+                    {d.testing.labs.length > 0 ? d.testing.labs.join(", ") : "—"}
+                  </td>
+                  <td
+                    class="px-4 py-3 text-slate-600 dark:text-slate-400"
+                    data-value={d.reviews.count ?? 0}
+                  >
+                    {d.reviews.score !== null && d.reviews.count !== null
+                      ? `${d.reviews.score} ★ (${d.reviews.count})`
+                      : "—"}
+                  </td>
+                  <td
+                    class="px-4 py-3 text-slate-600 dark:text-slate-400"
+                    data-value={d.lastReviewed.toISOString()}
+                  >
+                    {fmtDate(d.lastReviewed)}
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-500 dark:text-slate-500 mt-2">
+      Click a column header to sort. "pending" = awaiting verification batch #1. Prices are
+      normalized to the reference peptide (BPC-157 acetate, USD per mg).
+    </p>
+  </section>
+
+  <section class="pb-12 max-w-3xl" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4">
+      Provider index FAQ
+    </h2>
+    <dl class="space-y-5">
+      <div>
+        <dt class="font-semibold text-slate-800 dark:text-slate-200">
+          How do you verify a provider?
+        </dt>
+        <dd class="text-slate-600 dark:text-slate-400 mt-1">
+          We compare each published certificate of analysis against the issuing laboratory's own
+          portal or records, lot by lot. A provider is graded only after at least a sample of its
+          certificates is confirmed this way, and the confirmation date is printed on its page.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-slate-800 dark:text-slate-200">
+          Can a provider pay for a better rank?
+        </dt>
+        <dd class="text-slate-600 dark:text-slate-400 mt-1">
+          No. Affiliate relationships are disclosed on the provider's page and in the table, but
+          they are not inputs to the rubric. See the
+          <a href="/providers/methodology/" class="text-[#C9A84C] hover:underline">methodology</a>.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-slate-800 dark:text-slate-200">
+          What does "unverified" mean?
+        </dt>
+        <dd class="text-slate-600 dark:text-slate-400 mt-1">
+          The provider is indexed with source-labeled third-party findings and vendor claims, but
+          Encyclopeptide has not yet confirmed its certificates at the issuing labs. Unverified
+          providers receive no grade.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-slate-800 dark:text-slate-200">
+          Are these peptides for human use?
+        </dt>
+        <dd class="text-slate-600 dark:text-slate-400 mt-1">
+          No. Research peptides sold by these suppliers are for laboratory research only and are not
+          approved for human consumption. This index exists for research procurement transparency.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <aside
+    class="mb-12 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/30 p-4 text-sm text-amber-900 dark:text-amber-200"
+  >
+    <strong>Research-use only.</strong> Peptides referenced in this index are sold as laboratory research
+    chemicals. They are not dietary supplements, cosmetics, or medicines, and they are not for human or
+    veterinary use.
+  </aside>
+
+  <script is:inline>
+    // Client-side column sort (progressive enhancement; table is readable without JS)
+    (function () {
+      var table = document.getElementById("provider-table");
+      if (!table) return;
+      var tbody = table.tBodies[0];
+      var headers = Array.prototype.slice.call(table.querySelectorAll("th.sortable"));
+      headers.forEach(function (th) {
+        th.style.cursor = "pointer";
+        th.setAttribute("title", "Sort by " + th.textContent.trim());
+        th.addEventListener("click", function () {
+          var colIndex = headers.indexOf(th);
+          var rows = Array.prototype.slice.call(tbody.rows);
+          var asc = th.getAttribute("data-dir") !== "asc";
+          headers.forEach(function (h) {
+            h.removeAttribute("data-dir");
+          });
+          th.setAttribute("data-dir", asc ? "asc" : "desc");
+          rows.sort(function (a, b) {
+            var aVal = a.cells[colIndex].getAttribute("data-value") || "";
+            var bVal = b.cells[colIndex].getAttribute("data-value") || "";
+            var an = parseFloat(aVal);
+            var bn = parseFloat(bVal);
+            if (!isNaN(an) && !isNaN(bn)) return asc ? an - bn : bn - an;
+            return asc ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+          });
+          rows.forEach(function (r) {
+            tbody.appendChild(r);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
