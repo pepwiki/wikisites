@@ -4,207 +4,182 @@ import MWCalculator from "../components/MWCalculator.tsx";
 ---
 
 <BaseLayout title="Home">
-  <section class="py-16 text-center" aria-labelledby="hero-heading">
-    <h1 id="hero-heading" class="text-5xl font-bold mb-6 text-[#0A1628] dark:text-slate-100">
-      The Oligopeptide <span class="text-[#C9A84C]">Reference</span>
+  <!-- Hero: left-aligned instrument panel, stat strip, two actions -->
+  <section class="pt-10 pb-12 border-b border-[var(--lab-line)]" aria-labelledby="hero-heading">
+    <p class="mono-label mb-3">reference / oligopeptides / v2</p>
+    <h1
+      id="hero-heading"
+      class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--lab-ink)] max-w-3xl mb-4"
+    >
+      The peptide reference built on <span class="text-[var(--lab-accent)]">verifiable data</span>
     </h1>
-    <p class="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8">
-      Comprehensive, peer-reviewed reference for oligopeptide research. Molecular structures,
-      synthesis pathways, pharmacokinetics, and biological activity.
+    <p class="text-lg text-[var(--lab-ink-muted)] max-w-2xl mb-6">
+      Molecular structures, synthesis pathways, and pharmacology for 7,000+ oligopeptides — plus an
+      evidence-graded supplier index where every finding is dated, sourced, and checkable.
     </p>
-    <div class="flex gap-4 justify-center">
-      <a
-        href="/peptides"
-        class="px-6 py-3 bg-[#0A1628] text-white rounded-lg font-medium hover:bg-[#0A1628]/90 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        Browse Peptides
-      </a>
-      <a
-        href="/classification"
-        class="px-6 py-3 border-2 border-[#0A1628] dark:border-slate-700 text-[#0A1628] dark:text-slate-100 rounded-lg font-medium hover:bg-[#0A1628] hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#0A1628] focus:ring-offset-2"
-      >
-        Classification System
-      </a>
+    <div class="flex flex-wrap gap-3 mb-8">
+      <a href="/peptides/" class="btn btn-primary">Browse monographs</a>
+      <a href="/providers/" class="btn btn-ghost">Compare providers</a>
+    </div>
+    <dl class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl">
+      <div>
+        <dt class="mono-label">monographs</dt>
+        <dd
+          class="text-2xl font-semibold text-[var(--lab-ink)]"
+          style="font-family: var(--font-data);"
+        >
+          7,071
+        </dd>
+      </div>
+      <div>
+        <dt class="mono-label">indexed providers</dt>
+        <dd
+          class="text-2xl font-semibold text-[var(--lab-ink)]"
+          style="font-family: var(--font-data);"
+        >
+          7
+        </dd>
+      </div>
+      <div>
+        <dt class="mono-label">mcp tools</dt>
+        <dd
+          class="text-2xl font-semibold text-[var(--lab-ink)]"
+          style="font-family: var(--font-data);"
+        >
+          5
+        </dd>
+      </div>
+      <div>
+        <dt class="mono-label">verification status</dt>
+        <dd
+          class="text-2xl font-semibold text-[var(--lab-ink)]"
+          style="font-family: var(--font-data);"
+        >
+          batch #1
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Hero instrument: MW calculator -->
+  <section class="py-12" aria-labelledby="calc-heading">
+    <div class="lab-panel">
+      <div class="flex items-center justify-between border-b border-[var(--lab-line)] px-5 py-3">
+        <h2 id="calc-heading" class="text-sm font-semibold text-[var(--lab-ink)]">
+          Molecular weight calculator
+        </h2>
+        <span class="mono-label">instrument / monoisotopic</span>
+      </div>
+      <div class="p-5">
+        <MWCalculator client:load />
+      </div>
     </div>
   </section>
 
-  <section class="py-12" aria-label="Molecular Weight Calculator">
-    <MWCalculator client:load />
+  <!-- Sections as hairline rows, not identical cards -->
+  <section class="py-4 pb-12" aria-labelledby="index-heading">
+    <h2 id="index-heading" class="sr-only">Reference sections</h2>
+    <ul class="divide-y divide-[var(--lab-line)] border-y border-[var(--lab-line)]">
+      <li>
+        <a
+          href="/peptides/"
+          class="group grid grid-cols-1 md:grid-cols-[9rem_1fr_auto] gap-2 md:gap-6 py-5 px-2 hover:bg-[var(--lab-surface)] transition-colors items-baseline"
+        >
+          <span class="mono-label">01 / database</span>
+          <span>
+            <span
+              class="block font-semibold text-[var(--lab-ink)] group-hover:text-[var(--lab-accent)] transition-colors"
+              >Molecular database</span
+            >
+            <span class="block text-sm text-[var(--lab-ink-muted)] mt-0.5">
+              Monographs with molecular weight, charge state, isoelectric point, and structural
+              data.
+            </span>
+          </span>
+          <span class="mono-label hidden md:inline">7,071 entries</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/providers/"
+          class="group grid grid-cols-1 md:grid-cols-[9rem_1fr_auto] gap-2 md:gap-6 py-5 px-2 hover:bg-[var(--lab-surface)] transition-colors items-baseline"
+        >
+          <span class="mono-label">02 / evidence</span>
+          <span>
+            <span
+              class="block font-semibold text-[var(--lab-ink)] group-hover:text-[var(--lab-accent)] transition-colors"
+              >Provider index</span
+            >
+            <span class="block text-sm text-[var(--lab-ink-muted)] mt-0.5">
+              Supplier comparison on certificates confirmed at issuing labs — dated, sourced, no
+              paid ranks.
+            </span>
+          </span>
+          <span class="mono-label hidden md:inline">batch #1 running</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/synthesis/"
+          class="group grid grid-cols-1 md:grid-cols-[9rem_1fr_auto] gap-2 md:gap-6 py-5 px-2 hover:bg-[var(--lab-surface)] transition-colors items-baseline"
+        >
+          <span class="mono-label">03 / synthesis</span>
+          <span>
+            <span
+              class="block font-semibold text-[var(--lab-ink)] group-hover:text-[var(--lab-accent)] transition-colors"
+              >Synthesis pathways</span
+            >
+            <span class="block text-sm text-[var(--lab-ink-muted)] mt-0.5">
+              Solid-phase, liquid-phase, and recombinant production routes, step by step.
+            </span>
+          </span>
+          <span class="mono-label hidden md:inline">spps · lpp · rh</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/pharmacology/"
+          class="group grid grid-cols-1 md:grid-cols-[9rem_1fr_auto] gap-2 md:gap-6 py-5 px-2 hover:bg-[var(--lab-surface)] transition-colors items-baseline"
+        >
+          <span class="mono-label">04 / pharmacology</span>
+          <span>
+            <span
+              class="block font-semibold text-[var(--lab-ink)] group-hover:text-[var(--lab-accent)] transition-colors"
+              >Pharmacology data</span
+            >
+            <span class="block text-sm text-[var(--lab-ink-muted)] mt-0.5">
+              Receptor binding, ADMET parameters, half-life, bioavailability, therapeutic context.
+            </span>
+          </span>
+          <span class="mono-label hidden md:inline">admet · ki · f</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/ai/"
+          class="group grid grid-cols-1 md:grid-cols-[9rem_1fr_auto] gap-2 md:gap-6 py-5 px-2 hover:bg-[var(--lab-surface)] transition-colors items-baseline"
+        >
+          <span class="mono-label">05 / machine</span>
+          <span>
+            <span
+              class="block font-semibold text-[var(--lab-ink)] group-hover:text-[var(--lab-accent)] transition-colors"
+              >Use with AI</span
+            >
+            <span class="block text-sm text-[var(--lab-ink-muted)] mt-0.5">
+              MCP server and downloadable agent skills — the reference, queryable from your
+              assistant.
+            </span>
+          </span>
+          <span class="mono-label hidden md:inline">mcp · skills</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
-  <section class="grid grid-cols-1 md:grid-cols-3 gap-8 py-12" aria-labelledby="features-heading">
-    <h2 id="features-heading" class="sr-only">Platform Features</h2>
-    <article
-      class="p-6 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
-    >
-      <h3 class="text-lg font-semibold mb-3 text-[#0A1628] dark:text-slate-100">
-        Molecular Database
-      </h3>
-      <p class="text-slate-600 dark:text-slate-400">
-        Detailed monographs for 500+ oligopeptides with molecular weight, charge state, isoelectric
-        point, and structural data.
-      </p>
-    </article>
-    <article
-      class="p-6 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
-    >
-      <h3 class="text-lg font-semibold mb-3 text-[#0A1628] dark:text-slate-100">
-        Synthesis Pathways
-      </h3>
-      <p class="text-slate-600 dark:text-slate-400">
-        Step-by-step synthesis routes for solid-phase, liquid-phase, and recombinant production
-        methods.
-      </p>
-    </article>
-    <article
-      class="p-6 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
-    >
-      <h3 class="text-lg font-semibold mb-3 text-[#0A1628] dark:text-slate-100">
-        Pharmacology Data
-      </h3>
-      <p class="text-slate-600 dark:text-slate-400">
-        Receptor binding affinity, ADMET parameters, half-life, bioavailability, and therapeutic
-        applications.
-      </p>
-    </article>
-    <article
-      class="p-6 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
-    >
-      <h3 class="text-lg font-semibold mb-3 text-[#0A1628] dark:text-slate-100">
-        <a href="/providers/" class="hover:text-[#C9A84C]">Provider Index</a>
-      </h3>
-      <p class="text-slate-600 dark:text-slate-400">
-        Evidence-graded comparison of research-peptide suppliers: certificates confirmed at issuing
-        labs, price-per-mg, and testing breadth — dated and sourced.
-      </p>
-      <a
-        href="/providers/"
-        class="inline-block mt-3 text-sm font-medium text-[#C9A84C] hover:underline"
-        >Compare providers →</a
-      >
-    </article>
-  </section>
-
-  <section
-    class="py-12 border-t border-slate-200 dark:border-slate-800"
-    aria-labelledby="featured-heading"
+  <aside
+    class="mb-12 rounded-[var(--lab-radius)] border border-[var(--lab-line)] bg-[var(--lab-warn-bg)] p-4 text-sm text-[var(--lab-warn)]"
   >
-    <h2 id="featured-heading" class="text-3xl font-bold mb-8 text-[#0A1628] dark:text-slate-100">
-      Featured Oligopeptides
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <a
-        href="/articles/glutathione"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Glutathione</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Glu-Cys-Gly -- Tripeptide -- Antioxidant
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 307.32
-        </span>
-      </a>
-      <a
-        href="/articles/oxytocin"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Oxytocin</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Nonapeptide -- Neuropeptide -- Hormone
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 1007.19
-        </span>
-      </a>
-      <a
-        href="/articles/insulin-a-chain"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Insulin A-Chain</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          21 aa -- Peptide Hormone -- Metabolic
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 2383.88
-        </span>
-      </a>
-      <a
-        href="/articles/leucine-enkephalin"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Leucine-Enkephalin</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Tyr-Gly-Gly-Phe-Leu -- Pentapeptide -- Analgesic
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 555.62
-        </span>
-      </a>
-      <a
-        href="/articles/semaglutide"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Semaglutide</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          GLP-1 analog -- Anti-diabetic -- Anti-obesity
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 4113.6
-        </span>
-      </a>
-      <a
-        href="/articles/angiotensin-ii"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Angiotensin II</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Octapeptide -- Vasoconstrictor -- RAAS
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 1046.18
-        </span>
-      </a>
-      <a
-        href="/articles/bombesin"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Bombesin</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Tetradecapeptide -- Neuropeptide -- GRP agonist
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 1619.89
-        </span>
-      </a>
-      <a
-        href="/articles/substance-p"
-        class="block p-5 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-      >
-        <h3 class="font-semibold text-[#0A1628] dark:text-slate-100">Substance P</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Undecapeptide -- Neuropeptide -- Pain signaling
-        </p>
-        <span
-          class="inline-block mt-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded"
-        >
-          MW 1347.64
-        </span>
-      </a>
-    </div>
-  </section>
+    <strong>Research-use only.</strong> Peptides referenced here are laboratory research chemicals — not
+    medicines, not supplements, not for human or veterinary use.
+  </aside>
 </BaseLayout>

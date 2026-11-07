@@ -126,7 +126,7 @@
 
     navLinks.forEach(function (link) {
       var href = link.getAttribute("href");
-      if (navMap[href]) {
+      if (navMap[href] && !link.children.length) {
         link.textContent = t(navMap[href]);
       }
     });

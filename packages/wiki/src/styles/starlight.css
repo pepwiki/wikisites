@@ -1,28 +1,42 @@
-/* Wikipept Starlight Theme - Spatial Materialism + Amoebic UI */
+/* Wikipept Starlight Theme — Laboratory Instrument
+   Shared token family with encyclopeptide.com: cool lab-white ground,
+   green-black ink, instrument teal, hairlines over shadows. */
 
 :root {
-  --sl-color-accent: #0d9488;
-  --sl-color-accent-high: #14b8a6;
-  --sl-color-accent-low: #0f766e;
-  --sl-color-bg: #f8fafc;
+  --sl-color-accent: #0e7c6b;
+  --sl-color-accent-high: #0e7c6b;
+  --sl-color-accent-low: #0b6355;
+  --sl-color-bg: #edf2f1;
   --sl-color-bg-sidebar: #ffffff;
   --sl-color-bg-nav: #ffffff;
-  --sl-color-text: #0f172a;
-  --sl-color-text-muted: #475569;
+  --sl-color-bg-header: #ffffff;
+  --sl-color-text: #10201d;
+  --sl-color-text-muted: #5a6b67;
+  --sl-color-black: #ffffff; /* content panels read as surface */
+  --sl-color-hairline: #d3dedb;
   --sl-font: "Inter", system-ui, sans-serif;
-  --sl-font-headings: "Plus Jakarta Sans", system-ui, sans-serif;
+  --sl-font-headings: "Inter", system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 /* Dark mode overrides for Starlight CSS variables */
 [data-theme="dark"] {
-  --sl-color-bg: #0c1222;
-  --sl-color-bg-sidebar: #131c2e;
-  --sl-color-bg-nav: #131c2e;
-  --sl-color-text: #f1f5f9;
-  --sl-color-text-muted: #94a3b8;
+  --sl-color-bg: #0a1412;
+  --sl-color-bg-sidebar: #10201d;
+  --sl-color-bg-nav: #10201d;
+  --sl-color-bg-header: #10201d;
+  --sl-color-text: #e4ecea;
+  --sl-color-text-muted: #90a39e;
   --sl-color-accent: #2dd4bf;
   --sl-color-accent-high: #5eead4;
-  --sl-color-accent-low: #0f766e;
+  --sl-color-accent-low: #14b8a6;
+  --sl-color-hairline: #243833;
+}
+
+/* Hairline dividers instead of shadows */
+header.header {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  background: var(--sl-color-bg-header);
 }
 
 /* Hide the text site title — logo SVG is sufficient */
@@ -32,5 +46,25 @@
 
 /* Starlight sidebar styling */
 .starlight-aside {
-  border-radius: 0.75rem;
+  border-radius: 4px;
+}
+
+:root {
+  --sl-radius: 4px;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

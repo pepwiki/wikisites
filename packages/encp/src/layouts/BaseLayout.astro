@@ -19,7 +19,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0A1628" />
+    <meta name="theme-color" content="#edf2f1" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={`${title} | Encyclopeptide`} />
     <meta property="og:description" content={description} />
@@ -47,7 +47,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script defer data-domain="encyclopeptide.com" src="https://plausible.io/js/script.js"></script>
@@ -69,27 +69,27 @@ const {
         var preset = localStorage.getItem("wikisites:theme-preset") || "light";
         var presets = {
           light: {
-            bg: "#f8fafc",
+            bg: "#edf2f1",
             surface: "#ffffff",
             elevated: "#ffffff",
-            text: "#1e293b",
-            muted: "#64748b",
-            border: "#e2e8f0",
-            accent: "#0d9488",
+            text: "#10201d",
+            muted: "#5a6b67",
+            border: "#d3dedb",
+            accent: "#0e7c6b",
           },
           dark: {
-            bg: "#020617",
-            surface: "#1e293b",
-            elevated: "#0f172a",
-            text: "#e2e8f0",
-            muted: "#94a3b8",
-            border: "#334155",
-            accent: "#0d9488",
+            bg: "#0a1412",
+            surface: "#10201d",
+            elevated: "#0f2a25",
+            text: "#e4ecea",
+            muted: "#90a39e",
+            border: "#243833",
+            accent: "#2dd4bf",
           },
           "high-contrast": {
             bg: "#000000",
-            surface: "#1a1a1a",
-            elevated: "#0d0d0d",
+            surface: "#0d0d0d",
+            elevated: "#1a1a1a",
             text: "#ffffff",
             muted: "#cccccc",
             border: "#444444",
@@ -125,57 +125,69 @@ const {
     </script>
     <script src="/i18n-init.js" defer></script>
   </head>
-  <body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans">
+  <body class="min-h-screen">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#C9A84C] dark:bg-[#d4b85c] focus:text-[#0A1628] dark:text-slate-100 focus:px-4 focus:py-2 focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-white"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-[var(--lab-accent)] focus:text-[var(--lab-accent-ink)] focus:px-4 focus:py-2 focus:rounded-[var(--lab-radius)]"
     >
       Skip to content
     </a>
-    <header class="border-b border-slate-200 dark:border-slate-700 bg-[#0f172a] text-white">
-      <nav
-        class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"
-        aria-label="Main navigation"
-      >
-        <a href="/" class="text-2xl font-serif font-bold tracking-tight">
-          <span class="text-[#C9A84C]">Encyclo</span>peptide
+    <header class="border-b border-[var(--lab-line)] bg-[var(--lab-surface)]">
+      <div class="max-w-[1200px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
+        <a
+          href="/"
+          class="flex items-baseline gap-2 focus:outline-none"
+          aria-label="Encyclopeptide home"
+        >
+          <span
+            class="text-lg font-semibold tracking-tight text-[var(--lab-ink)]"
+            style="font-family: var(--font-data); letter-spacing: -0.01em;"
+          >
+            <span class="text-[var(--lab-accent)]">encyclo</span>peptide
+          </span>
+          <span class="mono-label hidden sm:inline">/ reference</span>
         </a>
-        <div class="hidden md:flex gap-6 text-sm font-medium">
+        <nav class="hidden md:flex gap-6 text-sm font-medium" aria-label="Main navigation">
           <a
             href="/peptides"
-            class="hover:text-[#C9A84C] focus:text-[#C9A84C] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2 focus:ring-offset-[#0A1628] rounded transition-colors"
+            class="text-[var(--lab-ink)] hover:text-[var(--lab-accent)] transition-colors underline-offset-4 hover:underline"
             >Peptides</a
           >
           <a
             href="/classification"
-            class="hover:text-[#C9A84C] focus:text-[#C9A84C] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2 focus:ring-offset-[#0A1628] rounded transition-colors"
+            class="text-[var(--lab-ink)] hover:text-[var(--lab-accent)] transition-colors underline-offset-4 hover:underline"
             >Classification</a
           >
           <a
             href="/synthesis"
-            class="hover:text-[#C9A84C] focus:text-[#C9A84C] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2 focus:ring-offset-[#0A1628] rounded transition-colors"
+            class="text-[var(--lab-ink)] hover:text-[var(--lab-accent)] transition-colors underline-offset-4 hover:underline"
             >Synthesis</a
           >
           <a
             href="/pharmacology"
-            class="hover:text-[#C9A84C] focus:text-[#C9A84C] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2 focus:ring-offset-[#0A1628] rounded transition-colors"
+            class="text-[var(--lab-ink)] hover:text-[var(--lab-accent)] transition-colors underline-offset-4 hover:underline"
             >Pharmacology</a
           >
           <a
             href="/providers"
-            class="hover:text-[#C9A84C] focus:text-[#C9A84C] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2 focus:ring-offset-[#0A1628] rounded transition-colors"
+            class="text-[var(--lab-ink)] hover:text-[var(--lab-accent)] transition-colors underline-offset-4 hover:underline"
             >Providers</a
           >
           <a
             href="/glossary"
-            class="hover:text-[#C9A84C] focus:text-[#C9A84C] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2 focus:ring-offset-[#0A1628] rounded transition-colors"
+            class="text-[var(--lab-ink)] hover:text-[var(--lab-accent)] transition-colors underline-offset-4 hover:underline"
             >Glossary</a
           >
-        </div>
+          <a
+            href="/ai"
+            class="text-[var(--lab-ink)] hover:text-[var(--lab-accent)] transition-colors underline-offset-4 hover:underline"
+            >AI</a
+          >
+        </nav>
         <button
           id="theme-toggle"
           type="button"
-          class="p-2 rounded-lg text-white hover:bg-white dark:bg-slate-900/10 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] transition-colors"
+          class="p-2 rounded-[var(--lab-radius)] text-[var(--lab-ink-muted)] hover:text-[var(--lab-ink)] hover:bg-[var(--lab-base)] transition-colors"
           aria-label="Toggle dark mode"
         >
           <svg
@@ -221,25 +233,33 @@ const {
             ></path>
           </svg>
         </button>
-      </nav>
+      </div>
     </header>
     <div id="search" class="hidden"></div>
-    <main id="main-content" class="max-w-7xl mx-auto px-6 py-8" tabindex="-1">
+    <main id="main-content" class="max-w-[1200px] mx-auto px-6 py-8" tabindex="-1">
       <slot />
     </main>
     <footer
-      class="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 mt-16"
+      class="border-t border-[var(--lab-line)] bg-[var(--lab-surface)] mt-16"
       role="contentinfo"
     >
       <div
-        class="max-w-7xl mx-auto px-6 py-8 text-sm text-slate-500 dark:text-slate-400 flex flex-col md:flex-row items-center justify-between gap-4"
+        class="max-w-[1200px] mx-auto px-6 py-8 text-sm text-[var(--lab-ink-muted)] flex flex-col md:flex-row items-center justify-between gap-4"
       >
-        <p>&copy; 2026 Encyclopeptide. Academic reference for oligopeptide research.</p>
-        <a
-          href="https://kingstonpeptides.com"
-          rel="sponsored noopener"
-          class="hover:text-[#C9A84C] transition-colors">Kingston Peptides</a
-        >
+        <p class="mono-label">encyclopeptide — academic reference for oligopeptide research</p>
+        <div class="flex items-center gap-5">
+          <a href="/providers/" class="hover:text-[var(--lab-accent)] transition-colors"
+            >Provider Index</a
+          >
+          <a href="/ai/" class="hover:text-[var(--lab-accent)] transition-colors"
+            >MCP &amp; Skills</a
+          >
+          <a
+            href="https://kingstonpeptides.com"
+            rel="sponsored noopener"
+            class="hover:text-[var(--lab-accent)] transition-colors">Kingston Peptides</a
+          >
+        </div>
       </div>
     </footer>
     <script is:inline>
@@ -351,49 +371,11 @@ const {
 
 <style is:global>
   :root {
-    --color-navy: #0a1628;
-    --color-gold: #c9a84c;
-    --color-slate: #64748b;
-  }
-  body {
-    font-family: "Inter", system-ui, sans-serif;
-  }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Playfair Display", Georgia, serif;
-  }
-  code,
-  pre {
-    font-family: "JetBrains Mono", monospace;
-  }
-  :focus-visible {
-    outline: 2px solid #c9a84c;
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-  /* Pagefind UI overrides */
-  :root {
     --pagefind-ui-scale: 1;
-    --pagefind-ui-primary: #0a1628;
-    --pagefind-ui-text: #334155;
+    --pagefind-ui-primary: #0e7c6b;
+    --pagefind-ui-text: #10201d;
     --pagefind-ui-background: #ffffff;
-    --pagefind-ui-border: #e2e8f0;
-    --pagefind-ui-tag: #f1f5f9;
-  }
-  [data-theme="dark"] {
-    --pagefind-ui-text: #cbd5e1;
-    --pagefind-ui-background: #1e293b;
-    --pagefind-ui-border: #334155;
-    --pagefind-ui-tag: #1e293b;
-  }
-  /* Theme transitions */
-  body {
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+    --pagefind-ui-border: #d3dedb;
+    --pagefind-ui-tag: #edf2f1;
   }
 </style>

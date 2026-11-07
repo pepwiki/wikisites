@@ -94,26 +94,34 @@ while ((match = headingRegex.exec(article.body)) !== null) {
 <BaseLayout title={article.data.title} description={article.data.description}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(scholarlyArticleJsonLd)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  {chemicalSubstanceJsonLd && (
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(chemicalSubstanceJsonLd)} />
-  )}
+  {
+    chemicalSubstanceJsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(chemicalSubstanceJsonLd)}
+      />
+    )
+  }
   <article class="max-w-3xl">
     <header class="mb-8">
       <div class="flex items-center gap-3 mb-4">
-        <span class="text-xs font-bold bg-[#0A1628] text-white px-3 py-1 rounded-full uppercase">
+        <span
+          class="text-xs font-bold bg-[var(--lab-accent)] text-white px-3 py-1 rounded-full uppercase"
+        >
           {article.data.category}
         </span>
         <span
-          class="text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-3 py-1 rounded-full uppercase"
+          class="text-xs font-bold bg-[var(--lab-base)] text-[var(--lab-ink-muted)] px-3 py-1 rounded-full uppercase"
         >
           {article.data.difficulty}
         </span>
       </div>
-      <p class="text-4xl font-bold text-[#0A1628] dark:text-slate-100 mb-4">
+      <p class="text-4xl font-bold text-[var(--lab-ink)] mb-4">
         {article.data.title}
       </p>
-      <p class="text-lg text-slate-600 dark:text-slate-400 mb-4">{article.data.description}</p>
-      <div class="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p class="text-lg text-[var(--lab-ink-muted)] mb-4">{article.data.description}</p>
+      <div class="flex items-center gap-4 text-sm text-[var(--lab-ink-muted)]">
         <span>By {article.data.author}</span>
         <time datetime={article.data.pubDate.toISOString()}>
           {
@@ -146,7 +154,7 @@ while ((match = headingRegex.exec(article.body)) !== null) {
         article.data.tags.length > 0 && (
           <div class="flex gap-2 mt-4">
             {article.data.tags.map((tag) => (
-              <span class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2 py-1 rounded">
+              <span class="text-xs bg-[var(--lab-base)] text-[var(--lab-ink-muted)] px-2 py-1 rounded">
                 {tag}
               </span>
             ))}
@@ -157,16 +165,14 @@ while ((match = headingRegex.exec(article.body)) !== null) {
 
     {
       headings.length > 0 && (
-        <nav class="mb-8 p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-          <h3 class="text-sm font-semibold text-[#0A1628] dark:text-slate-100 mb-3">
-            Table of Contents
-          </h3>
+        <nav class="mb-8 p-4 bg-[var(--lab-base)] rounded-xl border border-[var(--lab-line)]">
+          <h3 class="text-sm font-semibold text-[var(--lab-ink)] mb-3">Table of Contents</h3>
           <ul class="space-y-1">
             {headings.map((h) => (
               <li class={h.level === 3 ? "ml-4" : ""}>
                 <a
                   href={`#${h.id}`}
-                  class="text-sm text-slate-600 dark:text-slate-400 hover:text-[#C9A84C] transition-colors"
+                  class="text-sm text-[var(--lab-ink-muted)] hover:text-[var(--lab-accent)] transition-colors"
                 >
                   {h.text}
                 </a>
@@ -183,15 +189,15 @@ while ((match = headingRegex.exec(article.body)) !== null) {
 
     {
       article.data.citation && (
-        <footer class="mt-12 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-          <h3 class="font-semibold text-[#0A1628] dark:text-slate-100 mb-2">Citation</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400">
+        <footer class="mt-12 p-6 bg-[var(--lab-base)] rounded-xl border border-[var(--lab-line)]">
+          <h3 class="font-semibold text-[var(--lab-ink)] mb-2">Citation</h3>
+          <p class="text-sm text-[var(--lab-ink-muted)]">
             {article.data.citation.authors.join(", ")} ({article.data.citation.year}).
             {article.data.citation.journal && ` ${article.data.citation.journal}.`}
             {article.data.citation.doi && (
               <a
                 href={`https://doi.org/${article.data.citation.doi}`}
-                class="text-[#C9A84C] hover:underline"
+                class="text-[var(--lab-accent)] hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -205,13 +211,13 @@ while ((match = headingRegex.exec(article.body)) !== null) {
 
     {
       article.data.relatedArticles.length > 0 && (
-        <nav class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800">
-          <h3 class="font-semibold text-[#0A1628] dark:text-slate-100 mb-3">Related Articles</h3>
+        <nav class="mt-8 pt-8 border-t border-[var(--lab-line)]">
+          <h3 class="font-semibold text-[var(--lab-ink)] mb-3">Related Articles</h3>
           <div class="flex gap-3">
             {article.data.relatedArticles.map((slug) => (
               <a
                 href={`/articles/${slug}`}
-                class="text-sm text-[#C9A84C] hover:underline border border-[#C9A84C] px-3 py-1 rounded-full"
+                class="text-sm text-[var(--lab-accent)] hover:underline border border-[var(--lab-accent)] px-3 py-1 rounded-full"
               >
                 {slug}
               </a>
@@ -223,7 +229,7 @@ while ((match = headingRegex.exec(article.body)) !== null) {
 
     <div class="mt-8 p-4 bg-[#0D9488]/5 border border-[#0D9488]/20 rounded-xl">
       <h3 class="font-semibold text-[#0f766e] mb-2">Test Your Knowledge</h3>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">
+      <p class="text-sm text-[var(--lab-ink-muted)] mb-3">
         Reinforce what you learned about {article.data.title} with interactive quizzes on Wikipept.
       </p>
       <a

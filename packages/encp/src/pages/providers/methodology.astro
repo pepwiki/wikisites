@@ -55,19 +55,19 @@ const faqJsonLd = {
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
 
-  <nav aria-label="Breadcrumb" class="text-sm text-slate-500 dark:text-slate-400 py-4">
-    <a href="/" class="hover:text-[#C9A84C]">Home</a>
+  <nav aria-label="Breadcrumb" class="text-sm text-[var(--lab-ink-muted)] py-4">
+    <a href="/" class="hover:text-[var(--lab-accent)]">Home</a>
     <span class="mx-1">/</span>
-    <a href="/providers/" class="hover:text-[#C9A84C]">Providers</a>
+    <a href="/providers/" class="hover:text-[var(--lab-accent)]">Providers</a>
     <span class="mx-1">/</span>
-    <span class="text-slate-700 dark:text-slate-300">Methodology</span>
+    <span class="text-[var(--lab-ink)]">Methodology</span>
   </nav>
 
   <section class="pb-8">
-    <h1 class="text-3xl md:text-4xl font-bold text-[#0A1628] dark:text-slate-100 mb-4">
+    <h1 class="text-3xl md:text-4xl font-bold text-[var(--lab-ink)] mb-4">
       How We Grade Peptide Providers
     </h1>
-    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl">
+    <p class="text-lg text-[var(--lab-ink-muted)] max-w-3xl">
       Every provider is scored on the same 10-point rubric, in the same order, every time. A
       provider cannot pay for a rank; scores come only from evidence we can check, and every point
       traces to a dated, source-labeled finding printed on the provider's page.
@@ -75,86 +75,76 @@ const faqJsonLd = {
   </section>
 
   <section class="pb-10" aria-labelledby="rubric-heading">
-    <h2 id="rubric-heading" class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4">
+    <h2 id="rubric-heading" class="text-2xl font-semibold text-[var(--lab-ink)] mb-4">
       The rubric
     </h2>
-    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+    <div class="overflow-x-auto rounded-xl border border-[var(--lab-line)]">
       <table class="w-full text-sm min-w-[640px]">
-        <thead class="bg-slate-50 dark:bg-slate-900 text-left">
+        <thead class="bg-[var(--lab-base)] text-left">
           <tr>
-            <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Criterion</th>
-            <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300">Points</th>
-            <th class="px-4 py-3 font-semibold text-slate-700 dark:text-slate-300"
-              >How it is scored</th
-            >
+            <th class="px-4 py-3 font-semibold text-[var(--lab-ink)]">Criterion</th>
+            <th class="px-4 py-3 font-semibold text-[var(--lab-ink)]">Points</th>
+            <th class="px-4 py-3 font-semibold text-[var(--lab-ink)]">How it is scored</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-[var(--lab-line)]">
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]"
               >COA verification at issuing lab</td
             >
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–3</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">0–3</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >3 if ≥90% of published COAs are confirmed in the issuing lab's own records; 2 for
               50–89%; 1 for a spot-checked sample; 0 if none are checkable.</td
             >
           </tr>
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
-              >Lot traceability</td
-            >
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]">Lot traceability</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">0–1</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >Reports carry lot numbers that match the lab record and the vial sold.</td
             >
           </tr>
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
-              >COA library coverage</td
-            >
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]">COA library coverage</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">0–1</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >Share of currently sellable products that have a current certificate.</td
             >
           </tr>
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">Refund policy</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]">Refund policy</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">0–1</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >A real cash refund option, stated in terms we can quote.</td
             >
           </tr>
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">Claims honesty</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]">Claims honesty</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">0–1</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >Claims consistent with its own reports, plus a named legal entity.</td
             >
           </tr>
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
-              >Independent reviews</td
-            >
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]">Independent reviews</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">0–1</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >4.0+ rating from 50+ reviews on an independent platform, checked and dated by us.</td
             >
           </tr>
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200"
-              >Testing breadth (bonus)</td
-            >
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">0–1.5</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]">Testing breadth (bonus)</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">0–1.5</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >+0.5 each: mass-spec identity, endotoxin/sterility, heavy metals — on current
               reports.</td
             >
           </tr>
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">Penalties</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400">−2 to −4</td>
-            <td class="px-4 py-3 text-slate-600 dark:text-slate-400"
+            <td class="px-4 py-3 font-medium text-[var(--lab-ink)]">Penalties</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]">−2 to −4</td>
+            <td class="px-4 py-3 text-[var(--lab-ink-muted)]"
               >−4 altered COA; −2 COA attached to the wrong product; −2 published results below 90%
               of label; −2 removed independent review profile.</td
             >
@@ -162,17 +152,17 @@ const faqJsonLd = {
         </tbody>
       </table>
     </div>
-    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3">
+    <p class="text-sm text-[var(--lab-ink-muted)] mt-3">
       Totals round to the nearest half point, floor 0. Grade bands: A 8–10, B 6–7, C 4–5, D 2–3, F
       0–1. Anything we could not check scores zero.
     </p>
   </section>
 
   <section class="pb-10 max-w-3xl" aria-labelledby="process-heading">
-    <h2 id="process-heading" class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4">
+    <h2 id="process-heading" class="text-2xl font-semibold text-[var(--lab-ink)] mb-4">
       Verification process
     </h2>
-    <ol class="list-decimal pl-5 space-y-2 text-slate-600 dark:text-slate-400 text-sm">
+    <ol class="list-decimal pl-5 space-y-2 text-[var(--lab-ink-muted)] text-sm">
       <li>
         <strong>Queue</strong> — providers enter a dated verification batch. The queue order is published;
         sponsorship does not change it.
@@ -197,13 +187,10 @@ const faqJsonLd = {
   </section>
 
   <section class="pb-10 max-w-3xl" aria-labelledby="disclosure-heading">
-    <h2
-      id="disclosure-heading"
-      class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4"
-    >
+    <h2 id="disclosure-heading" class="text-2xl font-semibold text-[var(--lab-ink)] mb-4">
       Disclosure &amp; contest policy
     </h2>
-    <div class="space-y-3 text-slate-600 dark:text-slate-400 text-sm">
+    <div class="space-y-3 text-[var(--lab-ink-muted)] text-sm">
       <p>
         <strong>Affiliate relationships</strong> are disclosed on each provider page with a visible badge
         in the comparison table. They are not inputs to the rubric, and the queue order is not for sale.
@@ -212,8 +199,9 @@ const faqJsonLd = {
       </p>
       <p>
         <strong>Corrections.</strong> Providers may contest findings by writing to
-        <a href="mailto:providers@encyclopeptide.com" class="text-[#C9A84C] hover:underline"
-          >providers@encyclopeptide.com</a
+        <a
+          href="mailto:providers@encyclopeptide.com"
+          class="text-[var(--lab-accent)] hover:underline">providers@encyclopeptide.com</a
         >
         with evidence such as lab reissues or corrected reports. Confirmed corrections are applied and
         logged publicly with the date. We do not remove findings; we correct them on the record.
