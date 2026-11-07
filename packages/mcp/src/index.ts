@@ -1,10 +1,12 @@
 #!/usr/bin/env bun
+import fs from "node:fs";
+import path from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { calculateMolecularFormula, calculateMolecularWeight } from "peptide-mw-calculator";
 import { gradeFromScore, rubricScore, type ProviderRubric } from "@wikisites/shared";
-import { loadProvider, providerSummaries, searchArticles } from "./data.js";
+import { loadProvider, providerSummaries, searchArticles, dataRoot } from "./data.js";
 
 const VALID_RESIDUES = new Set(
   "ACDEFGHIKLMNPQRSTVWYUBZO"
@@ -186,6 +188,41 @@ server.tool(
         },
       ],
     };
+  },
+);
+
+server.tool(
+  "peptide_prices",
+  "Observed vendor prices for a peptide from the Encyclopeptide price index: per-mg normalized, size-matched, each with its observation date and source URL. Empty result means no observations published yet.",
+  { peptideSlug: z.string().describe("Peptide slug, e.g. 'bpc-157'") },
+  ({ peptideSlug }) => {
+    const dir = path.join(dataRoot(), "prices");
+    const rows: string[] = [];
+    if (fs.existsSync(dir)) {
+      for (const f of fs.readdirSync(dir)) {
+        if (!f.endsWith(".json")) continue;
+        const file = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+        for (const p of file.points ?? []) {
+          if (p.peptideSlug !== peptideSlug) continue;
+          const perMg = (p.price / p.sizeMg).toFixed(2);
+          rows.push(
+            `- ${p.providerSlug} ${p.sizeMg}mg: ${p.price} ${p.currency} (${perMg}/mg, ${p.inStock === null ? "stock unchecked" : p.inStock ? "in stock" : "out of stock"}, observed ${p.fetchedAt}, source: ${p.url})`,
+          );
+        }
+      }
+    }
+    if (rows.length === 0) {
+      return {
+        content: [
+          {
+            type: "text",
+            text: `No observed prices published for '${peptideSlug}' yet. The index publishes only crawler-verified observations; methodology: https://encyclopeptide.com/prices/methodology/`,
+          },
+        ],
+      };
+    }
+    rows.push("Methodology: https://encyclopeptide.com/prices/methodology/", "Research-use only.");
+    return { content: [{ type: "text", text: rows.join("\n") }] };
   },
 );
 

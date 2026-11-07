@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How does Encyclopeptide collect peptide prices?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Prices are observed directly on vendor product pages by our crawler (which respects robots.txt and identifies itself) or recorded manually, then validated against the site's own structured product data. Every stored price carries the observation date and the exact product URL it came from.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why do you only compare prices within the same vial size?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Per-milligram pricing differs systematically across vial sizes — larger vials are usually cheaper per mg. Ranking a 60mg vial against a 5mg vial on price per mg makes the larger size look artificially cheap, so we publish separate rankings per size.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Are the prices real-time?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No, and we do not claim to be. Each price row shows the exact date it was observed. Vendor prices change without notice, so always confirm on the supplier's page before ordering.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do suppliers pay to be listed or ranked here?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Affiliate relationships, where they exist, are disclosed on the provider's page and are never inputs to any ranking, score, or price presentation. Our sponsor is listed in the index under the same rules as every other supplier.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How is price per milligram calculated?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Observed unit price divided by the net peptide content of the vial in milligrams, computed automatically and never entered by hand.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Price Index Methodology — How We Collect and Compare Peptide Prices"
+  description="How the Encyclopeptide price index works: direct observation at vendor product pages, per-milligram normalization within vial sizes, visible observation dates, no paid rankings."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+  <nav aria-label="Breadcrumb" class="text-sm text-slate-500 dark:text-slate-400 py-4">
+    <a href="/" class="hover:text-[var(--lab-accent)]">Home</a>
+    <span class="mx-1">/</span>
+    <a href="/prices/" class="hover:text-[var(--lab-accent)]">Prices</a>
+    <span class="mx-1">/</span>
+    <span class="text-[var(--lab-ink)]">Methodology</span>
+  </nav>
+
+  <section class="pb-8">
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-[var(--lab-ink)] mb-4">
+      Price Index Methodology
+    </h1>
+    <p class="text-lg text-[var(--lab-ink-muted)] max-w-3xl">
+      The price index does one thing: record what a vendor's own product page showed on a given
+      date, and present those observations honestly — dated, size-matched, and never influenced by
+      commercial relationships.
+    </p>
+  </section>
+
+  <section class="pb-10 max-w-3xl" aria-labelledby="collection-heading">
+    <h2 id="collection-heading" class="text-2xl font-semibold text-[var(--lab-ink)] mb-3">
+      Collection
+    </h2>
+    <ol class="list-decimal pl-5 space-y-2 text-[var(--lab-ink-muted)] text-sm">
+      <li>
+        <strong>Observation</strong> — a crawler fetches the vendor's product or category pages, identifies
+        itself in the user-agent, and respects robots.txt. Where vendors publish structured product data
+        (JSON-LD offers), that is read first; weaker signals are marked low-confidence and excluded by
+        default.
+      </li>
+      <li>
+        <strong>Validation</strong> — each candidate price must pass schema validation (net mg content,
+        currency, product URL) before it is stored. Anything ambiguous is dropped, not guessed.
+      </li>
+      <li>
+        <strong>Stamping</strong> — every stored point records the observation date and the exact product
+        URL. We publish the date on every row because prices change without notice.
+      </li>
+      <li>
+        <strong>Attribution</strong> — third-party index figures we cite before observing a vendor ourselves
+        are labeled with their publisher and date, never presented as our own finding.
+      </li>
+    </ol>
+  </section>
+
+  <section class="pb-10 max-w-3xl" aria-labelledby="normalization-heading">
+    <h2 id="normalization-heading" class="text-2xl font-semibold text-[var(--lab-ink)] mb-3">
+      Normalization &amp; comparison
+    </h2>
+    <div class="space-y-3 text-[var(--lab-ink-muted)] text-sm">
+      <p>
+        Price per milligram is computed as observed unit price ÷ net peptide content, automatically.
+        Rankings are published <strong>within a single vial size</strong> — a 60mg vial is never ranked
+        against a 5mg vial, because per-mg pricing differs systematically by size and mixing them manufactures
+        fake savings.
+      </p>
+      <p>
+        Spread figures (lowest / median / highest per mg) are computed from the same validated
+        observations. Unusually priced bulk or wholesale packs may distort a spread; when detected
+        they are annotated rather than silently removed.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-10 max-w-3xl" aria-labelledby="independence-heading">
+    <h2 id="independence-heading" class="text-2xl font-semibold text-[var(--lab-ink)] mb-3">
+      Independence
+    </h2>
+    <div class="space-y-3 text-[var(--lab-ink-muted)] text-sm">
+      <p>
+        No supplier can pay to be listed, ranked, or annotated. Outbound links from price tables are
+        marked <code>nofollow</code> and are not ranking inputs. Where an affiliate relationship exists
+        it is disclosed on the provider's page — including for our sponsor, which is crawled, presented,
+        and evaluated under the identical rules.
+      </p>
+      <p>
+        Corrections: if a supplier believes an observation is wrong (e.g. a stale page), write to
+        <a
+          href="mailto:providers@encyclopeptide.com"
+          class="text-[var(--lab-accent)] hover:underline">providers@encyclopeptide.com</a
+        >. Confirmed corrections are re-observed and logged; we do not delete history, we correct it
+        on the record.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

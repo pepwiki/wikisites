@@ -12,6 +12,8 @@ const staticPages = [
   { path: "/glossary/", priority: "0.7", changefreq: "monthly" },
   { path: "/providers/", priority: "0.9", changefreq: "weekly" },
   { path: "/providers/methodology/", priority: "0.7", changefreq: "monthly" },
+  { path: "/prices/", priority: "0.9", changefreq: "daily" },
+  { path: "/prices/methodology/", priority: "0.7", changefreq: "monthly" },
 ];
 
 export const GET: APIRoute = async () => {
@@ -31,7 +33,17 @@ export const GET: APIRoute = async () => {
     lastmod: p.data.lastReviewed.toISOString().split("T")[0],
   }));
 
-  const allPages = [...staticPages, ...providerPages, ...articlePages];
+  const priceFiles = await getCollection("prices");
+  const pricePeptides = [
+    ...new Set(priceFiles.flatMap((f) => f.data.points.map((p) => p.peptideSlug))),
+  ];
+  const pricePages = pricePeptides.map((slug) => ({
+    path: `/prices/${slug}`,
+    priority: "0.8",
+    changefreq: "daily",
+  }));
+
+  const allPages = [...staticPages, ...providerPages, ...pricePages, ...articlePages];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

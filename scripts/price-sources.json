@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "origin-labs",
+    "name": "Origin Labs",
+    "enabled": false,
+    "region": "us",
+    "listingUrls": [],
+    "notes": "Fill listingUrls with product/category pages that expose JSON-LD Product offers, then set enabled:true."
+  },
+  {
+    "slug": "zc-labs",
+    "name": "ZC Labs",
+    "enabled": false,
+    "region": "us",
+    "listingUrls": [],
+    "notes": "Same setup as origin-labs."
+  },
+  {
+    "slug": "amino-club",
+    "name": "Amino Club",
+    "enabled": false,
+    "region": "us",
+    "listingUrls": [],
+    "notes": "Same setup."
+  },
+  {
+    "slug": "glacier-aminos",
+    "name": "Glacier Aminos",
+    "enabled": false,
+    "region": "us",
+    "listingUrls": [],
+    "notes": "Same setup."
+  },
+  {
+    "slug": "ezpeps",
+    "name": "ezPeps",
+    "enabled": false,
+    "region": "us",
+    "listingUrls": [],
+    "notes": "Same setup."
+  },
+  {
+    "slug": "kingston-peptides",
+    "name": "Kingston Peptides",
+    "enabled": false,
+    "region": "us",
+    "listingUrls": [],
+    "notes": "Sponsor vendor; crawled on the same schedule and rendered with the same disclosure."
+  },
+  {
+    "slug": "crc-research",
+    "name": "CRC Research",
+    "enabled": false,
+    "region": "uk",
+    "listingUrls": [],
+    "notes": "UK vendor seen in PeptideSupermarket data. Verify business identity (Companies House) BEFORE enabling — listing bar requirement."
+  },
+  {
+    "slug": "owsa-labs",
+    "name": "Owsa Labs",
+    "enabled": false,
+    "region": "uk",
+    "listingUrls": [],
+    "notes": "Same identity check required before enabling."
+  },
+  {
+    "slug": "uk-chems",
+    "name": "UK Chems",
+    "enabled": false,
+    "region": "uk",
+    "listingUrls": [],
+    "notes": "Same identity check required before enabling."
+  }
+]

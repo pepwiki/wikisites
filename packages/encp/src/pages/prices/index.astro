@@ -1,0 +1,149 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pricePerMg, type PriceFile } from "@wikisites/shared";
+
+const files = (await getCollection("prices")) as { id: string; data: PriceFile }[];
+const points = files.flatMap((f) => f.data.points);
+
+const peptides = new Map<
+  string,
+  { name: string; count: number; newest: Date; currencies: Set<string> }
+>();
+for (const p of points) {
+  const cur = peptides.get(p.peptideSlug) ?? {
+    name: p.peptideName,
+    count: 0,
+    newest: p.fetchedAt,
+    currencies: new Set<string>(),
+  };
+  cur.count += 1;
+  cur.currencies.add(p.currency);
+  if (p.fetchedAt > cur.newest) cur.newest = p.fetchedAt;
+  peptides.set(p.peptideSlug, cur);
+}
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How current are the prices in this index?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Every price row shows the date it was observed at the vendor's own product page. Prices are re-observed on a rolling schedule; a row is never presented as real-time.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How are peptide prices compared fairly?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Prices are normalized to price per milligram and only compared within the same vial size, because per-milligram pricing differs across vial sizes.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Peptide Price Index — Dated, Sourced Price Observations (2026)"
+  description="Peptide price observations per vendor, vial size and region, each with the date it was observed and the product page it came from. No real-time claims — observation dates printed on every row."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+  <section class="py-10">
+    <p class="mono-label mb-3">index / prices</p>
+    <h1 class="text-4xl font-bold tracking-tight text-[var(--lab-ink)] mb-4">
+      Peptide Price Index
+    </h1>
+    <p class="text-lg text-[var(--lab-ink-muted)] max-w-3xl mb-3">
+      Observed prices for research peptides, per supplier, vial size and region. Every row carries
+      the date it was observed and the exact product page it came from. We rank within a single vial
+      size only — per-milligram pricing differs across sizes, and mixing them is how comparison
+      sites mislead.
+    </p>
+    <p class="text-sm text-[var(--lab-ink-muted)] max-w-3xl">
+      Relationship to our
+      <a href="/providers/" class="text-[var(--lab-accent)] hover:underline"
+        >provider evidence index</a
+      >: prices say what a vial costs; the provider index says whether the certificate behind it
+      checks out. Both are needed for an informed order. See the <a
+        href="/prices/methodology/"
+        class="text-[var(--lab-accent)] hover:underline">pricing methodology</a
+      >.
+    </p>
+  </section>
+
+  {
+    peptides.size === 0 ? (
+      <section class="pb-12" aria-labelledby="empty-heading">
+        <div class="lab-panel p-5">
+          <h2 id="empty-heading" class="font-semibold text-[var(--lab-ink)] mb-2">
+            First crawl in progress
+          </h2>
+          <p class="text-sm text-[var(--lab-ink-muted)] max-w-2xl">
+            Listing-level price observations are collected by our crawler and published only after
+            validation against the vendor's own product pages. We publish nothing until we have
+            observed it ourselves or can attribute it to a named third-party index with a date.
+            Meanwhile, the reference prices recorded in the{" "}
+            <a href="/providers/" class="text-[var(--lab-accent)] hover:underline">
+              provider index
+            </a>{" "}
+            are source-labeled and available today.
+          </p>
+        </div>
+      </section>
+    ) : (
+      <section class="pb-12" aria-labelledby="peptides-heading">
+        <h2 id="peptides-heading" class="text-2xl font-semibold text-[var(--lab-ink)] mb-4">
+          Peptides with observed prices
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-[var(--lab-line)]">
+          <table class="w-full text-sm min-w-[640px]">
+            <thead class="bg-[var(--lab-base)] text-left">
+              <tr>
+                <th class="px-4 py-3 font-semibold text-[var(--lab-ink)]">Peptide</th>
+                <th class="px-4 py-3 font-semibold text-[var(--lab-ink)]">Observations</th>
+                <th class="px-4 py-3 font-semibold text-[var(--lab-ink)]">Currencies</th>
+                <th class="px-4 py-3 font-semibold text-[var(--lab-ink)]">Newest observation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--lab-line)]">
+              {[...peptides.entries()]
+                .sort((a, b) => b[1].count - a[1].count)
+                .map(([slug, v]) => (
+                  <tr class="hover:bg-[var(--lab-surface)]">
+                    <td class="px-4 py-3">
+                      <a
+                        href={`/prices/${slug}/`}
+                        class="font-medium text-[var(--lab-ink)] hover:text-[var(--lab-accent)] hover:underline"
+                      >
+                        {v.name}
+                      </a>
+                    </td>
+                    <td class="px-4 py-3 text-[var(--lab-ink-muted)]">{v.count}</td>
+                    <td class="px-4 py-3 text-[var(--lab-ink-muted)]">
+                      {[...v.currencies].join(", ")}
+                    </td>
+                    <td class="px-4 py-3 text-[var(--lab-ink-muted)]">
+                      {v.newest.toISOString().slice(0, 10)}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  <aside
+    class="mb-12 rounded-[var(--lab-radius)] border border-[var(--lab-line)] bg-[var(--lab-warn-bg)] p-4 text-sm text-[var(--lab-warn)]"
+  >
+    <strong>Research-use only.</strong> This index covers laboratory research chemicals — not medicines,
+    not for human or veterinary use. Prices are observations, not offers; always confirm on the supplier's
+    page.
+  </aside>
+</BaseLayout>
