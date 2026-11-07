@@ -13,32 +13,32 @@ content, naming, or build output — CI guard enforces.
 
 ## Status
 
-| #   | Task                                   | Status   | Evidence                                                                                          | Next                    |
-| --- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------- | ----------------------- |
-| 0.1 | Scrub scripts identity paths           | DONE     | 8 scripts → REPO_ROOT (path.resolve), grep clean                                                  | —                       |
-| 0.2 | Scrub docs/specs identity refs         | DONE     | COMPARATIVE_ANALYSIS, platform-presence, alerting_rules neutralized                               | —                       |
-| 0.3 | CI identity-leak guard                 | DONE     | .github/workflows/confidentiality-guard.yml (tracked files + build output)                        | —                       |
-| 1.1 | Provider schema (@shared)              | DONE     | packages/shared/src/schemas/provider.ts + 9 tests                                                 | —                       |
-| 1.2 | encp providers collection + seed       | DONE     | 7 providers, all unverified, claims source-labeled/dated                                          | verification batches    |
-| 1.3 | encp /providers hub + table            | DONE     | pages/providers/index.astro, sortable table, ItemList JSON-LD                                     | crawlkit pass           |
-| 1.4 | encp /providers/[slug]                 | DONE     | findings table, breadcrumbs, related-article cross-links                                          | —                       |
-| 1.5 | encp /providers/methodology            | DONE     | 10-pt rubric, FAQPage JSON-LD, contest policy                                                     | —                       |
-| 1.6 | Nav + homepage + sitemap wiring        | DONE     | BaseLayout nav, index card, sitemap endpoints ×2                                                  | —                       |
-| 1.7 | Sitemap XML fix                        | DONE     | sitemap.xml.astro emitted HTML at XML URL → endpoint emits real file both sites; trailing slashes | GSC resubmit            |
-| 2.1 | MCP server package                     | DONE     | packages/mcp, 5 tools, 6 tests, JSON-RPC smoke test live                                          | npm publish = user call |
-| 2.2 | Downloadable AI skills (4)             | DONE     | packages/mcp/skills/_ + /ai/skills/_.zip + index.json                                             | keep current            |
-| 2.3 | /ai/ pages on encp + wiki              | DONE     | encp /ai/, wiki /tools/ai/ + tools-index card                                                     | —                       |
-| 3.1 | PNG OG images (SVG is broken for OG)   | DONE     | scripts/generate-og-images.sh (rsvg), og-default.png ×2                                           | social card test        |
-| 3.2 | llms.txt both sites                    | DONE     | public/llms.txt ×2                                                                                | keep current            |
-| 3.3 | robots AI policy (recorded: allow all) | DONE     | public/robots.txt ×2                                                                              | —                       |
-| 3.4 | Remove placeholder CF beacon token     | DONE     | both BaseLayouts; starlight head og svg→png                                                       | —                       |
-| 3.5 | IndexNow scaffold                      | DEFERRED | needs key provisioning                                                                            | later                   |
-| 3.6 | dist identity sanitizer (postbuild)    | DONE     | scripts/strip-dist-identity.mjs; caught wiki manifest leak (file:///home/... hrefRoot)            | CI enforces             |
-| 3.7 | rel=sponsored on affiliate links       | DONE     | encp + wiki footers (Kingston Peptides)                                                           | —                       |
-| 3.8 | .prettierrc.json + untrack .astro      | DONE     | astro plugin registered; build artifacts untracked                                                | —                       |
-| 4   | Design overhaul both sites             | PENDING  | needs estate-design pass + screenshots                                                            | next session            |
-| 5   | Build + tests green                    | DONE     | encp 6534pp + wiki 1065pp build OK; 584 tests pass (full suite)                                   | CI run                  |
-| 6   | Commit + push origin                   | DONE     | 6f83dd80, ec81a9d3, cf194a76 on feat/provider-index                                               | merge = user call       |
+| #   | Task                                   | Status   | Evidence                                                                                                                                                | Next                    |
+| --- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 0.1 | Scrub scripts identity paths           | DONE     | 8 scripts → REPO_ROOT (path.resolve), grep clean                                                                                                        | —                       |
+| 0.2 | Scrub docs/specs identity refs         | DONE     | COMPARATIVE_ANALYSIS, platform-presence, alerting_rules neutralized                                                                                     | —                       |
+| 0.3 | CI identity-leak guard                 | DONE     | .github/workflows/confidentiality-guard.yml (tracked files + build output)                                                                              | —                       |
+| 1.1 | Provider schema (@shared)              | DONE     | packages/shared/src/schemas/provider.ts + 9 tests                                                                                                       | —                       |
+| 1.2 | encp providers collection + seed       | DONE     | 7 providers, all unverified, claims source-labeled/dated                                                                                                | verification batches    |
+| 1.3 | encp /providers hub + table            | DONE     | pages/providers/index.astro, sortable table, ItemList JSON-LD                                                                                           | crawlkit pass           |
+| 1.4 | encp /providers/[slug]                 | DONE     | findings table, breadcrumbs, related-article cross-links                                                                                                | —                       |
+| 1.5 | encp /providers/methodology            | DONE     | 10-pt rubric, FAQPage JSON-LD, contest policy                                                                                                           | —                       |
+| 1.6 | Nav + homepage + sitemap wiring        | DONE     | BaseLayout nav, index card, sitemap endpoints ×2                                                                                                        | —                       |
+| 1.7 | Sitemap XML fix                        | DONE     | sitemap.xml.astro emitted HTML at XML URL → endpoint emits real file both sites; trailing slashes                                                       | GSC resubmit            |
+| 2.1 | MCP server package                     | DONE     | packages/mcp, 5 tools, 6 tests, JSON-RPC smoke test live                                                                                                | npm publish = user call |
+| 2.2 | Downloadable AI skills (4)             | DONE     | packages/mcp/skills/_ + /ai/skills/_.zip + index.json                                                                                                   | keep current            |
+| 2.3 | /ai/ pages on encp + wiki              | DONE     | encp /ai/, wiki /tools/ai/ + tools-index card                                                                                                           | —                       |
+| 3.1 | PNG OG images (SVG is broken for OG)   | DONE     | scripts/generate-og-images.sh (rsvg), og-default.png ×2                                                                                                 | social card test        |
+| 3.2 | llms.txt both sites                    | DONE     | public/llms.txt ×2                                                                                                                                      | keep current            |
+| 3.3 | robots AI policy (recorded: allow all) | DONE     | public/robots.txt ×2                                                                                                                                    | —                       |
+| 3.4 | Remove placeholder CF beacon token     | DONE     | both BaseLayouts; starlight head og svg→png                                                                                                             | —                       |
+| 3.5 | IndexNow scaffold                      | DEFERRED | needs key provisioning                                                                                                                                  | later                   |
+| 3.6 | dist identity sanitizer (postbuild)    | DONE     | scripts/strip-dist-identity.mjs; caught wiki manifest leak (file:///home/... hrefRoot)                                                                  | CI enforces             |
+| 3.7 | rel=sponsored on affiliate links       | DONE     | encp + wiki footers (Kingston Peptides)                                                                                                                 | —                       |
+| 3.8 | .prettierrc.json + untrack .astro      | DONE     | astro plugin registered; build artifacts untracked                                                                                                      | —                       |
+| 4   | Design overhaul both sites             | DONE     | direction "Laboratory Instrument" (user-picked); tokens in encp global.css + wiki starlight.css; homepage rebuilt; verified 1440/1024/768/390; 9c54b515 | crawlkit pass           |
+| 5   | Build + tests green                    | DONE     | encp 6534pp + wiki 1065pp build OK; 584 tests pass (full suite)                                                                                         | CI run                  |
+| 6   | Commit + push origin                   | DONE     | 6f83dd80, ec81a9d3, cf194a76 on feat/provider-index                                                                                                     | merge = user call       |
 
 ## Key decisions (log-only)
 
@@ -65,8 +65,9 @@ content, naming, or build output — CI guard enforces.
 
 ## Resume block
 
-Next actions: (a) crawlkit audit of new /providers + /ai pages, (b) design overhaul
-pass (estate-design, both sites), (c) vendor verification batch #1 workflow + entries,
-(d) merge feat/provider-index → main + deploy, (e) GSC: submit real /sitemap.xml +
-request indexing on /providers/ and /ai/. KP-1..4 security actions still open.
+Next actions: (a) crawlkit audit of new /providers + /ai pages, (b) wiki homepage
+content polish (Starlight landing copy still default), (c) vendor verification
+batch #1 workflow + entries, (d) merge feat/provider-index → main + deploy both
+sites, (e) GSC: submit real /sitemap.xml + request indexing on /providers/ and
+/ai/. KP-1..4 security actions still open (rotate Bitbucket/GitLab tokens).
 Read this file first after any compaction/restart.
