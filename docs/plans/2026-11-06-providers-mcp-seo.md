@@ -1,6 +1,6 @@
 # Plan: Provider Comparisons + AI Tooling + SEO Floor — wikisites
 
-Status: ACTIVE · Started 2026-11-06 · Branch: (work on feature branches, push immediately)
+Status: ACTIVE · Started 2026-11-06 · Branch: feat/provider-index (pushed to origin)
 
 ## Goal
 
@@ -13,39 +13,46 @@ content, naming, or build output — CI guard enforces.
 
 ## Status
 
-| #   | Task                                         | Status   | Evidence                                                            | Next                    |
-| --- | -------------------------------------------- | -------- | ------------------------------------------------------------------- | ----------------------- |
-| 0.1 | Scrub scripts identity paths                 | DONE     | 8 scripts → REPO_ROOT (path.resolve), grep clean                    | —                       |
-| 0.2 | Scrub docs/specs identity refs               | DONE     | COMPARATIVE_ANALYSIS, platform-presence, alerting_rules neutralized | —                       |
-| 0.3 | CI identity-leak guard                       | DONE     | .github/workflows/confidentiality-guard.yml                         | —                       |
-| 1.1 | Provider schema (@shared)                    | PENDING  | —                                                                   | Zod schema + tests      |
-| 1.2 | encp providers collection + seed             | PENDING  | —                                                                   | honest unverified data  |
-| 1.3 | encp /providers hub + table                  | PENDING  | —                                                                   | answer-first copy       |
-| 1.4 | encp /providers/[slug]                       | PENDING  | —                                                                   | ItemList/Review JSON-LD |
-| 1.5 | encp /providers/methodology                  | PENDING  | —                                                                   | FAQPage schema          |
-| 1.6 | Nav + homepage + sitemap wiring              | PENDING  | —                                                                   | —                       |
-| 2.1 | MCP server package                           | PENDING  | —                                                                   | stdio + tools           |
-| 2.2 | Downloadable AI skills                       | PENDING  | —                                                                   | SKILL.md + zips         |
-| 2.3 | /ai/ pages                                   | PENDING  | —                                                                   | encp + wiki             |
-| 3.1 | PNG OG images (SVG breaks OG)                | PENDING  | BaseLayout.astro:28 og-default.svg                                  | generate PNGs           |
-| 3.2 | llms.txt both sites                          | PENDING  | missing                                                             | —                       |
-| 3.3 | robots AI policy (decision: allow, recorded) | PENDING  | public/robots.txt                                                   | —                       |
-| 3.4 | Remove placeholder CF beacon token           | PENDING  | BaseLayout.astro:58                                                 | —                       |
-| 3.5 | IndexNow scaffold                            | DEFERRED | needs key provisioning                                              | later                   |
-| 4   | Design overhaul both sites                   | PENDING  | estate-design pass + screenshots                                    | next session            |
-| 5   | Build + tests green                          | PENDING  | bun run check                                                       | —                       |
-| 6   | Commit + push origin                         | PENDING  | after user reviews                                                  | —                       |
+| #   | Task                                   | Status   | Evidence                                                                                          | Next                    |
+| --- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------- | ----------------------- |
+| 0.1 | Scrub scripts identity paths           | DONE     | 8 scripts → REPO_ROOT (path.resolve), grep clean                                                  | —                       |
+| 0.2 | Scrub docs/specs identity refs         | DONE     | COMPARATIVE_ANALYSIS, platform-presence, alerting_rules neutralized                               | —                       |
+| 0.3 | CI identity-leak guard                 | DONE     | .github/workflows/confidentiality-guard.yml (tracked files + build output)                        | —                       |
+| 1.1 | Provider schema (@shared)              | DONE     | packages/shared/src/schemas/provider.ts + 9 tests                                                 | —                       |
+| 1.2 | encp providers collection + seed       | DONE     | 7 providers, all unverified, claims source-labeled/dated                                          | verification batches    |
+| 1.3 | encp /providers hub + table            | DONE     | pages/providers/index.astro, sortable table, ItemList JSON-LD                                     | crawlkit pass           |
+| 1.4 | encp /providers/[slug]                 | DONE     | findings table, breadcrumbs, related-article cross-links                                          | —                       |
+| 1.5 | encp /providers/methodology            | DONE     | 10-pt rubric, FAQPage JSON-LD, contest policy                                                     | —                       |
+| 1.6 | Nav + homepage + sitemap wiring        | DONE     | BaseLayout nav, index card, sitemap endpoints ×2                                                  | —                       |
+| 1.7 | Sitemap XML fix                        | DONE     | sitemap.xml.astro emitted HTML at XML URL → endpoint emits real file both sites; trailing slashes | GSC resubmit            |
+| 2.1 | MCP server package                     | DONE     | packages/mcp, 5 tools, 6 tests, JSON-RPC smoke test live                                          | npm publish = user call |
+| 2.2 | Downloadable AI skills (4)             | DONE     | packages/mcp/skills/_ + /ai/skills/_.zip + index.json                                             | keep current            |
+| 2.3 | /ai/ pages on encp + wiki              | DONE     | encp /ai/, wiki /tools/ai/ + tools-index card                                                     | —                       |
+| 3.1 | PNG OG images (SVG is broken for OG)   | DONE     | scripts/generate-og-images.sh (rsvg), og-default.png ×2                                           | social card test        |
+| 3.2 | llms.txt both sites                    | DONE     | public/llms.txt ×2                                                                                | keep current            |
+| 3.3 | robots AI policy (recorded: allow all) | DONE     | public/robots.txt ×2                                                                              | —                       |
+| 3.4 | Remove placeholder CF beacon token     | DONE     | both BaseLayouts; starlight head og svg→png                                                       | —                       |
+| 3.5 | IndexNow scaffold                      | DEFERRED | needs key provisioning                                                                            | later                   |
+| 3.6 | dist identity sanitizer (postbuild)    | DONE     | scripts/strip-dist-identity.mjs; caught wiki manifest leak (file:///home/... hrefRoot)            | CI enforces             |
+| 3.7 | rel=sponsored on affiliate links       | DONE     | encp + wiki footers (Kingston Peptides)                                                           | —                       |
+| 3.8 | .prettierrc.json + untrack .astro      | DONE     | astro plugin registered; build artifacts untracked                                                | —                       |
+| 4   | Design overhaul both sites             | PENDING  | needs estate-design pass + screenshots                                                            | next session            |
+| 5   | Build + tests green                    | DONE     | encp 6534pp + wiki 1065pp build OK; 584 tests pass (full suite)                                   | CI run                  |
+| 6   | Commit + push origin                   | DONE     | 6f83dd80, ec81a9d3, cf194a76 on feat/provider-index                                               | merge = user call       |
 
 ## Key decisions (log-only)
 
 - Comparisons live on encyclopeptide.com (academic authority brand) — D1.
 - Evidence-honesty rule: no invented grades. Seed vendors ship with
   `verification.status: "unverified"`, grade=null, claims source-labeled.
+  Third-party findings (AminoReview/PepIndex/VialVerdict/Trustpilot) are cited
+  with attribution + dates, never presented as our own.
 - Rubric (10pt, modeled on aminoreview/pepindex + 3 differentiators):
   price-per-mg table, encyclopedia cross-links, machine-readable data/MCP.
-- Kingston Peptides listed as provider w/ affiliate disclosure (authority-flow doc).
-- MCP: stdio npm package + HTTP endpoint on existing workers pkg. Neutral naming
-  (`@wikisites/*`, `pepwiki` identity only).
+- Kingston Peptides listed as provider w/ visible affiliate badge + rel=sponsored;
+  held to identical bar ("sponsor listed, unverified, same rubric").
+- MCP: stdio npm-package-shaped workspace pkg (`peptide-mcp` bin). Skills are
+  runtime-agnostic SKILL.md zips served from encp public/.
 
 ## Secrets/identity flags (user actions, not repo edits)
 
@@ -53,10 +60,13 @@ content, naming, or build output — CI guard enforces.
   rotate both, then `git remote set-url` credential-free + use credential helper.
 - KP-2: `.env.github` marked "TEMPORAL - delete after use" — rotate token, delete file.
 - KP-3: git history clean (197 commits, all pepwiki/kentresearch@proton.me) — no rewrite needed.
-- KP-4: dist/ currently clean of `home/<user>` paths; CI guard now enforces on every push.
+- KP-4: dist leak vector fixed (sanitizer + CI guard). Pre-sanitizer deploys of
+  wikipept.com may have shipped manifest with /home paths — redeploy to purge.
 
 ## Resume block
 
-Next actions: (a) crawlkit audit of new /providers pages, (b) design overhaul
-pass (estate-design), (c) vendor verification batch #1 workflow doc, (d) push.
+Next actions: (a) crawlkit audit of new /providers + /ai pages, (b) design overhaul
+pass (estate-design, both sites), (c) vendor verification batch #1 workflow + entries,
+(d) merge feat/provider-index → main + deploy, (e) GSC: submit real /sitemap.xml +
+request indexing on /providers/ and /ai/. KP-1..4 security actions still open.
 Read this file first after any compaction/restart.
