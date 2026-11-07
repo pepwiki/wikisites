@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const skills = [
+  {
+    name: "peptide-research",
+    what: "Full research workflow: identify a compound, compute properties, weigh sourcing evidence.",
+    href: "https://encyclopeptide.com/ai/skills/peptide-research.zip",
+  },
+  {
+    name: "provider-evidence-audit",
+    what: "Audit a vendor against the 10-point COA-verification rubric and draft a dated finding record.",
+    href: "https://encyclopeptide.com/ai/skills/provider-evidence-audit.zip",
+  },
+  {
+    name: "reconstitution-math",
+    what: "Self-contained reconstitution/dilution math with a verification script.",
+    href: "https://encyclopeptide.com/ai/skills/reconstitution-math.zip",
+  },
+  {
+    name: "sequence-toolkit",
+    what: "Sequence analysis: MW, formula, composition, comparisons — MCP or by hand.",
+    href: "https://encyclopeptide.com/ai/skills/sequence-toolkit.zip",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is the Wikipept MCP server?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "An MCP (Model Context Protocol) server that exposes Wikipept and Encyclopeptide tools — peptide molecular weight, provider evidence, and encyclopedia search — to AI clients such as Claude Desktop and Cursor, running locally over stdio.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What are agent skills?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Downloadable SKILL.md workflow files an AI agent can load. Each skill carries its own methodology, such as the provider evidence audit rubric or reconstitution math, and works without any server connection.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title="AI Tools: MCP Server & Agent Skills for Peptide Research">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  <section class="py-10">
+    <h1 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+      Use Wikipept with AI
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl mb-4">
+      Wikipept's data and tools are AI-native: connect your assistant over MCP, or download agent
+      skills that carry the same methodologies. Everything runs locally — your queries never leave
+      your machine.
+    </p>
+  </section>
+
+  <section class="pb-10" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-4">
+      Downloadable agent skills
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        skills.map((s) => (
+          <a
+            href={s.href}
+            class="block p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition-colors"
+          >
+            <span class="font-semibold text-slate-900 dark:text-slate-100">{s.name}</span>
+            <span class="text-xs text-slate-500 ml-2">.zip ↓</span>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">{s.what}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="pb-10 max-w-3xl" aria-labelledby="mcp-heading">
+    <h2 id="mcp-heading" class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-3">
+      MCP server setup
+    </h2>
+    <p class="text-slate-600 dark:text-slate-400 text-sm">
+      Full setup instructions, the five tools, and the provider data manifest live on our sister
+      reference site:
+      <a
+        href="https://encyclopeptide.com/ai/"
+        class="text-teal-600 dark:text-teal-400 hover:underline">encyclopeptide.com/ai/</a
+      >. Wikipept adds the learning layer — FSRS flashcards and quizzes — that the MCP tools link
+      into.
+    </p>
+  </section>
+
+  <aside
+    class="mb-12 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/30 p-4 text-sm text-amber-900 dark:text-amber-200"
+  >
+    <strong>Research-use only.</strong> Not medical advice; no human dosing guidance.
+  </aside>
+</BaseLayout>

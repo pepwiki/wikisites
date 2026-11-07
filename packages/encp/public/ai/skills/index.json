@@ -1,0 +1,29 @@
+{
+  "generated": "2026-11-07",
+  "skills": [
+    {
+      "name": "peptide-research",
+      "description": "Research a peptide compound rigorously: identity, structure, mechanism, evidence grades, and sourcing. Use when the user mentions a peptide by name or sequence (e.g. BPC-157, semaglutide, \"TB-500\", \"KPV\"), asks what a peptide does, how it compares, or where it is studied; or says \"look up peptide\", \"peptide info\", \"research this compound\". Not for dosing advice — research context only. ",
+      "download": "/ai/skills/peptide-research.zip",
+      "sizeBytes": 1299
+    },
+    {
+      "name": "provider-evidence-audit",
+      "description": "Audit a research-peptide vendor against the Encyclopeptide 10-point evidence rubric: verify COAs at issuing labs, score, and draft a dated finding record. Use when the user asks to \"audit a vendor\", \"verify COAs\", \"check if this peptide supplier is legit\", \"grade a provider\", or wants a supplier vetted before purchase; or references the Encyclopeptide provider index. ",
+      "download": "/ai/skills/provider-evidence-audit.zip",
+      "sizeBytes": 1453
+    },
+    {
+      "name": "reconstitution-math",
+      "description": "Reconstitution and dilution math for lyophilized research peptides: concentration, syringe volumes, serial dilutions, splits. Use when the user mentions BAC water, bacteriostatic water, reconstitution, \"how many units per\", mg/kg solutions, vial math, or asks to check a reconstitution calculation. Self-contained — works without any MCP server. Research/lab context only; not medical advice. ",
+      "download": "/ai/skills/reconstitution-math.zip",
+      "sizeBytes": 1745
+    },
+    {
+      "name": "sequence-toolkit",
+      "description": "Peptide sequence analysis: molecular weight, formula, residue composition, charge-related properties, sequence validation. Use when the user gives an amino acid sequence (letters like \"YEQSKG\", \"GSHM\", \"H2N-...-COOH\"), asks for MW/formula/composition of a peptide, wants sequences compared, or says \"analyze this sequence\", \"peptide mass\". Works with or without the MCP server. ",
+      "download": "/ai/skills/sequence-toolkit.zip",
+      "sizeBytes": 1346
+    }
+  ]
+}

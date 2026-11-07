@@ -1,0 +1,29 @@
+{
+  "name": "@wikisites/mcp",
+  "version": "0.1.0",
+  "description": "MCP server exposing Encyclopeptide tools: peptide molecular weight, provider evidence index, encyclopedia search. Works with Claude Desktop, Cursor, and any MCP client.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "bin": {
+    "peptide-mcp": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "peptide",
+    "molecular-weight",
+    "biochemistry",
+    "encyclopeptide"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@wikisites/shared": "workspace:*",
+    "peptide-mw-calculator": "workspace:*",
+    "zod": "^3.24.0"
+  }
+}

@@ -25,13 +25,13 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.url.href} />
     <meta property="og:site_name" content="Encyclopeptide" />
-    <meta property="og:image" content="https://encyclopeptide.com/og-default.svg" />
+    <meta property="og:image" content="https://encyclopeptide.com/og-default.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title} | Encyclopeptide`} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://encyclopeptide.com/og-default.svg" />
+    <meta name="twitter:image" content="https://encyclopeptide.com/og-default.png" />
     <script is:inline type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -44,18 +44,12 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title} | Encyclopeptide</title>
     <link rel="canonical" href={Astro.url.href} />
-    <link rel="preconnect" href="https://static.cloudflareinsights.com" />
-    <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "ENCYCLOPEPTIDE_CF_ANALYTICS_TOKEN"}'></script>
     <script defer data-domain="encyclopeptide.com" src="https://plausible.io/js/script.js"></script>
     <link href="/_pagefind/pagefind-ui.css" rel="stylesheet" />
     <script src="/_pagefind/pagefind-ui.js" defer></script>
@@ -243,7 +237,7 @@ const {
         <p>&copy; 2026 Encyclopeptide. Academic reference for oligopeptide research.</p>
         <a
           href="https://kingstonpeptides.com"
-          rel="noopener"
+          rel="sponsored noopener"
           class="hover:text-[#C9A84C] transition-colors">Kingston Peptides</a
         >
       </div>

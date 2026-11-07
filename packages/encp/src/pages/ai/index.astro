@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import skillsManifest from "../../../public/ai/skills/index.json";
+
+const tools = [
+  {
+    name: "peptide_molecular_weight",
+    what: "Monoisotopic molecular weight, molecular formula, and residue composition from a sequence.",
+  },
+  {
+    name: "peptide_providers",
+    what: "The evidence-graded provider index: verification status, grades, normalized price-per-mg.",
+  },
+  {
+    name: "peptide_provider_detail",
+    what: "Full finding record for one provider — every claim source-labeled and dated.",
+  },
+  {
+    name: "provider_score_rubric",
+    what: "Score evidence you collected against the 10-point grading rubric.",
+  },
+  {
+    name: "encyclopedia_search",
+    what: "Search 5,000+ oligopeptide monographs by title.",
+  },
+];
+
+const claudeConfig = JSON.stringify(
+  {
+    mcpServers: {
+      encyclopeptide: {
+        command: "bun",
+        args: ["run", "--bun", "node_modules/encyclopeptide-mcp/src/index.ts"],
+      },
+    },
+  },
+  null,
+  2,
+);
+---
+
+<BaseLayout
+  title="Use Encyclopeptide with AI: MCP Server & Agent Skills (2026)"
+  description="Connect Encyclopeptide to Claude, Cursor, or any MCP client: peptide molecular-weight, provider evidence, and encyclopedia search tools, plus downloadable agent skills for peptide research and vendor audits."
+>
+  <section class="py-10">
+    <p class="text-sm font-medium text-[#C9A84C] uppercase tracking-wider mb-2">AI Integrations</p>
+    <h1 class="text-4xl font-bold text-[#0A1628] dark:text-slate-100 mb-4">
+      Use Encyclopeptide with AI
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl mb-2">
+      Encyclopeptide is machine-readable by design. Point an MCP client at our server to give your
+      assistant peptide molecular-weight computation, the evidence-graded provider index, and the
+      full encyclopedia — or download an agent skill below and follow the same workflows in any
+      tool.
+    </p>
+    <p class="text-sm text-slate-500 dark:text-slate-500 max-w-3xl">
+      For AI crawlers and answer engines: curated map at
+      <a href="/llms.txt" class="text-[#C9A84C] hover:underline">/llms.txt</a> · provider data is also
+      available as JSON at
+      <a href="/ai/skills/index.json" class="text-[#C9A84C] hover:underline"
+        >/ai/skills/index.json</a
+      >.
+    </p>
+  </section>
+
+  <section class="pb-12 grid grid-cols-1 lg:grid-cols-2 gap-8" aria-labelledby="mcp-heading">
+    <div>
+      <h2 id="mcp-heading" class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4">
+        MCP server
+      </h2>
+      <p class="text-slate-600 dark:text-slate-400 text-sm mb-3">
+        Model Context Protocol works with Claude Desktop, Cursor, Windsurf, and other MCP clients.
+        The server runs locally over stdio; peptide data stays on your machine.
+      </p>
+      <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2 mb-4">
+        {
+          tools.map((t) => (
+            <li>
+              <code class="text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                {t.name}
+              </code>{" "}
+              — {t.what}
+            </li>
+          ))
+        }
+      </ul>
+      <ol class="text-sm text-slate-600 dark:text-slate-400 list-decimal pl-5 space-y-1.5">
+        <li>
+          Install <a href="https://bun.sh" class="text-[#C9A84C] hover:underline">Bun</a> and this repository
+          (packages/mcp).
+        </li>
+        <li>Add the server to your client config:</li>
+      </ol>
+      <pre
+        class="mt-3 rounded-lg bg-[#0A1628] dark:bg-slate-900 text-slate-100 text-xs p-4 overflow-x-auto"><code>{claudeConfig}</code></pre>
+      <p class="text-xs text-slate-500 dark:text-slate-500 mt-2">
+        A published npm package is planned; until then, clone and point at
+        <code>packages/mcp/src/index.ts</code>.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-semibold text-[#0A1628] dark:text-slate-100 mb-4">Agent skills</h2>
+      <p class="text-slate-600 dark:text-slate-400 text-sm mb-3">
+        Self-contained workflow files (SKILL.md format) that any agent can load. Each carries its
+        own methodology — no server required.
+      </p>
+      <div class="space-y-2">
+        {
+          skillsManifest.skills.map((s) => (
+            <a
+              href={s.download}
+              class="block p-3 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#C9A84C] transition-colors"
+            >
+              <div class="flex justify-between items-center gap-3">
+                <span class="font-medium text-sm text-[#0A1628] dark:text-slate-100">{s.name}</span>
+                <span class="text-xs text-slate-500">{(s.sizeBytes / 1024).toFixed(1)} KiB ↓</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">{s.description}</p>
+            </a>
+          ))
+        }
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-500 mt-3">
+        Manifest: <a href="/ai/skills/index.json" class="text-[#C9A84C] hover:underline"
+          >index.json</a
+        > · generated {skillsManifest.generated} · rebuild with <code>bun run skills:package</code>.
+      </p>
+    </div>
+  </section>
+
+  <aside
+    class="mb-12 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/30 p-4 text-sm text-amber-900 dark:text-amber-200"
+  >
+    <strong>Research-use only.</strong> These tools cover laboratory research chemicals and reference
+    data. They are not medical advice and must not be used for human dosing.
+  </aside>
+</BaseLayout>

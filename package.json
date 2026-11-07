@@ -7,6 +7,7 @@
   "workspaces": [
     "packages/shared",
     "packages/sdk",
+    "packages/mcp",
     "packages/encp",
     "packages/wiki",
     "packages/query",
@@ -18,7 +19,9 @@
     "dev": "bun run dev:encp & bun run dev:wiki",
     "build:encp": "bun run --filter @wikisites/encp build",
     "build:wiki": "bun run --filter @wikisites/wiki build",
-    "build": "bun run build:encp && bun run build:wiki && bun run search:build",
+    "build": "bun run build:encp && bun run build:wiki && bun run search:build && bun run strip:dist",
+    "strip:dist": "bun scripts/strip-dist-identity.mjs",
+    "skills:package": "bun scripts/package-skills.mjs",
     "search:build": "bunx pagefind --site packages/encp/dist --output-path packages/encp/dist/_pagefind && bunx pagefind --site packages/wiki/dist --output-path packages/wiki/dist/_pagefind",
     "build:shared": "bun run --filter @wikisites/shared build",
     "build:query": "bun run --filter @wikisites/query build",

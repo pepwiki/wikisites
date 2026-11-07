@@ -28,7 +28,7 @@ export default defineConfig({
       head: [
         {
           tag: "meta",
-          attrs: { property: "og:image", content: "https://wikipept.com/og-default.svg" },
+          attrs: { property: "og:image", content: "https://wikipept.com/og-default.png" },
         },
         {
           tag: "meta",
@@ -44,7 +44,7 @@ export default defineConfig({
         },
         {
           tag: "meta",
-          attrs: { name: "twitter:image", content: "https://wikipept.com/og-default.svg" },
+          attrs: { name: "twitter:image", content: "https://wikipept.com/og-default.png" },
         },
       ],
       sidebar: [

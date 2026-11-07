@@ -1,0 +1,23 @@
+# Wikipept — learn peptide science
+#
+> Wikipept is a learning platform for peptide science: FSRS spaced-repetition
+> flashcards, 1,000+ quizzes, calculators (molecular weight, reconstitution,
+> peptide properties), and lesson content. Sister reference site:
+> encyclopeptide.com (5,000+ monographs + evidence-graded provider index).
+
+# Core pages
+- [Home](https://wikipept.com/): learning platform.
+- [Learn](https://wikipept.com/learn/): lessons.
+- [Quizzes](https://wikipept.com/quizzes/): practice by topic.
+- [Flashcards](https://wikipept.com/flashcards/): FSRS spaced repetition.
+- [Tools](https://wikipept.com/tools/): calculators (MW, reconstitution, properties).
+- [Use with AI](https://wikipept.com/tools/ai/): MCP server and agent skills.
+- [Providers index](https://encyclopeptide.com/providers/): evidence-graded supplier comparison (sister site).
+
+# Machine-readable data
+- Sitemap: https://wikipept.com/sitemap.xml
+- Search index: https://wikipept.com/search-index.json
+
+# Citation guidance
+- Research context only; nothing here is medical advice or dosing guidance.
+- Calculators use monoisotopic masses for molecular weight.

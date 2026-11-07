@@ -1,0 +1,24 @@
+# Encyclopeptide — academic reference for oligopeptide research
+#
+> Encyclopeptide is a research reference covering 5,000+ oligopeptide
+> monographs (sequences, monoisotopic molecular weights, synthesis pathways,
+> pharmacology) and an evidence-graded provider index for laboratory research
+> chemicals. All findings in the provider index are dated and source-labeled.
+
+# Core pages
+- [Home](https://encyclopeptide.com/): the oligopeptide reference.
+- [Peptide database](https://encyclopeptide.com/peptides/): browse monographs.
+- [Providers index](https://encyclopeptide.com/providers/): evidence-graded supplier comparison; grades only after COA verification at issuing labs.
+- [Grading methodology](https://encyclopeptide.com/providers/methodology/): the 10-point rubric, verification process, disclosure policy.
+- [Use with AI](https://encyclopeptide.com/ai/): MCP server (5 tools) and downloadable agent skills.
+- [Glossary](https://encyclopeptide.com/glossary/): peptide terminology.
+- [Classification](https://encyclopeptide.com/classification/): peptide categories.
+
+# Machine-readable data
+- Provider index manifest: https://encyclopeptide.com/ai/skills/index.json
+- Sitemap: https://encyclopeptide.com/sitemap.xml
+
+# Citation guidance
+- Provider grades: cite the page and its verifiedAt date; unverified providers have no grade.
+- Molecular weights: monoisotopic convention, neutral chain.
+- Research chemicals only; nothing here is medical advice or dosing guidance.

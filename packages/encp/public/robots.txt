@@ -1,3 +1,7 @@
+# Encyclopeptide — academic reference for oligopeptide research
+# AI-crawler policy (recorded decision): allow all AI crawlers including
+# training crawlers. Our content is designed to be cited (see /llms.txt).
+
 User-agent: *
 Allow: /
 
