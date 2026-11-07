@@ -65,9 +65,16 @@ content, naming, or build output — CI guard enforces.
 
 ## Resume block
 
-Next actions: (a) crawlkit audit of new /providers + /ai pages, (b) wiki homepage
-content polish (Starlight landing copy still default), (c) vendor verification
-batch #1 workflow + entries, (d) merge feat/provider-index → main + deploy both
-sites, (e) GSC: submit real /sitemap.xml + request indexing on /providers/ and
-/ai/. KP-1..4 security actions still open (rotate Bitbucket/GitLab tokens).
+Next actions: (a) fill scripts/price-sources.json listingUrls per vendor (verify UK vendor identities via Companies House first), run crawler, validate output, (b) wiki landing copy polish, (c) vendor verification batch #1, (d) merge feat/provider-index → main + deploy, (e) GSC sitemap resubmit. KP-1..4 security actions open.
 Read this file first after any compaction/restart.
+
+## Price-comparison program (vs peptidesupermarket.co.uk) — added 2026-11-07
+
+- PSM = affiliate-funded aggregator (Estonian OÜ), 282 claimed UK suppliers,
+  Confidence Score includes up to 20 affiliate points, admits no verification.
+- Our lane: evidence (COA-verified grades) + dated price observations +
+  encyclopedia depth + AI tooling. Never fabricate prices; crawler-only or
+  attributed data.
+- Status: schema+helpers+15 tests, crawler (robots-aware, JSON-LD-first),
+  /prices hub+methodology live, [peptide] pages template (build on data),
+  MCP peptide_prices live. Awaiting: real listingUrls → crawl → populate.
