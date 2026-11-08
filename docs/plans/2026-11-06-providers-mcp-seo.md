@@ -101,3 +101,16 @@ consumable by a TS stack — correctly not dogfooded.
 
 CrawlKit audit findings fixed: article JSON-LD og svg->png, CSP object-src,
 dead CF beacon directives. Accepted: no twitter:site, SRI exceptions.
+
+## npm publish attempt (2026-11-08) — BLOCKED on dead token
+
+- cf-worker-utils fixed (cache stale bug, workers-types, renamed
+  @pepwiki/cf-worker-utils) + committed to estate repo (c81e023, pushed).
+- .env.github NPM_TOKEN returns 401 from registry = expired (KP-2 confirmed).
+  No npm key in opencode keys store.
+- Unscoped cf-worker-utils is TAKEN on npm; @pepwiki scope (npm handle=pepwiki,
+  guard-safe) publishes directly under the user account once a fresh
+  automation/granular token exists: bun publish --access public
+- Wikisites NOT wired to the unpublished package (broken install otherwise).
+- After token: publish -> add dep to packages/workers -> swap rate-limiter +
+  security-headers + SWR cache -> guard check -> 599 tests -> ship.
