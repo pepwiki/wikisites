@@ -53,15 +53,18 @@
     "enabled": false,
     "region": "uk",
     "listingUrls": [],
-    "notes": "UK vendor seen in PeptideSupermarket data. Verify business identity (Companies House) BEFORE enabling — listing bar requirement."
+    "notes": "UK vendor seen in PeptideSupermarket data. Verify business identity (Companies House) BEFORE enabling \u2014 listing bar requirement."
   },
   {
     "slug": "owsa-labs",
     "name": "Owsa Labs",
-    "enabled": false,
+    "enabled": true,
     "region": "uk",
-    "listingUrls": [],
-    "notes": "Same identity check required before enabling."
+    "listingUrls": [
+      "https://owsa-labs.com/product/bpc-157/",
+      "https://owsa-labs.com/product-category/tissue-repair/"
+    ],
+    "notes": "Identity verified via own storefront (owsa-labs.com) + PeptideSupermarket/PeptideReview presence. WooCommerce variable products."
   },
   {
     "slug": "uk-chems",

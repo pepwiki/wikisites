@@ -1,0 +1,36 @@
+{
+  "providerSlug": "owsa-labs",
+  "method": "crawler",
+  "fetchedAt": "2026-11-08T10:25:12.547Z",
+  "notes": "Crawled 2 listing URLs, JSON-LD only.",
+  "points": [
+    {
+      "providerSlug": "owsa-labs",
+      "peptideSlug": "bpc-157",
+      "peptideName": "BPC-157",
+      "form": "vial",
+      "sizeMg": 5,
+      "price": 12.99,
+      "currency": "GBP",
+      "inStock": true,
+      "url": "https://owsa-labs.com/product/bpc-157/",
+      "fetchedAt": "2026-11-08T10:24:56.355Z",
+      "source": "crawler",
+      "shippingNote": ""
+    },
+    {
+      "providerSlug": "owsa-labs",
+      "peptideSlug": "bpc-157",
+      "peptideName": "&lt;p class=\"owsa-mb-note\"&gt;&lt;b&gt;Multi-buy:&lt;/b&gt; buy any 2 eligible items and save 5%, 3 save 10%, 4 or more save 15%. Discount applied in your basket. See &lt;a href=\"/offers/\"&gt;Offers&lt;/a&gt; for which items count.&lt;/p&gt;",
+      "form": "vial",
+      "sizeMg": 10,
+      "price": 26.99,
+      "currency": "GBP",
+      "inStock": true,
+      "url": "https://owsa-labs.com/product/bpc-157/",
+      "fetchedAt": "2026-11-08T10:24:56.631Z",
+      "source": "crawler",
+      "shippingNote": ""
+    }
+  ]
+}

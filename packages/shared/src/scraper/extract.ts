@@ -86,6 +86,40 @@ export function extractPricesFromHtml(html: string, url: string): PriceCandidate
     out.push(c);
   };
 
+  // WooCommerce variable products: per-variation data embedded as JSON.
+  for (const m of html.matchAll(/data-product_variations="([^"]+)"/g)) {
+    try {
+      const variations = JSON.parse(
+        m[1]!
+          .replace(/&quot;/g, '"')
+          .replace(/&#039;/g, "'")
+          .replace(/&amp;/g, "&"),
+      ) as Record<string, unknown>[];
+      for (const v of variations) {
+        const price = Number(v.display_price);
+        if (!Number.isFinite(price)) continue;
+        const attrs = JSON.stringify(v.attributes ?? {}).toLowerCase();
+        const sizeMatch =
+          attrs.match(/(\d+(?:\.\d+)?)\s*-?\s*mg/i) ??
+          attrs.match(/(?:size|weight)[^":]*":\s*"(\d+(?:\.\d+)?)/i);
+        const base = derivePeptide(url, String(v.variation_description ?? ""));
+        const vname = String(v.variation_description ?? "").trim() || base.slug.toUpperCase();
+        push({
+          name: vname,
+          price,
+          currency: null,
+          sizeMg: sizeMatch ? Number(sizeMatch[1]) : null,
+          inStock: v.is_purchasable === true,
+          url,
+          confidence: "high",
+          ...({ slug: base.slug } as object),
+        });
+      }
+    } catch {
+      // malformed variation payload; JSON-LD pass may still succeed
+    }
+  }
+
   for (const block of jsonLdBlocks(html)) {
     for (const node of asArray(block)) {
       const n = node as Record<string, unknown>;

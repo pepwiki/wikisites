@@ -140,10 +140,12 @@ async function crawlVendor(entry: SourceEntry): Promise<void> {
 
     for (const cand of extractPricesFromHtml(html, url)) {
       if (cand.confidence !== "high" && !includeLow) continue;
-      if (cand.price == null || cand.currency == null) continue;
+      if (cand.price == null) continue;
       const currency = currencyFrom(cand.currency, entry.region);
       if (!currency) continue;
-      const { slug, sizeMg } = derivePeptide(url, cand.name);
+      const derived = derivePeptide(url, cand.name);
+      const slug = derived.slug;
+      const sizeMg = cand.sizeMg ?? derived.sizeMg;
       const point = PricePointSchema.safeParse({
         providerSlug: entry.slug,
         peptideSlug: slug,
@@ -157,7 +159,9 @@ async function crawlVendor(entry: SourceEntry): Promise<void> {
         source: "crawler",
       });
       if (!point.success) {
-        console.log(`    schema-reject: ${cand.name} (${cand.price} ${cand.currency})`);
+        console.log(
+          `    schema-reject: ${cand.name} -> ${JSON.stringify(point.error?.issues.map((i) => [i.path, i.message]))}`,
+        );
         continue;
       }
       points.push(point.data);
