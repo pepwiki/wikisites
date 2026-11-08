@@ -78,3 +78,26 @@ Read this file first after any compaction/restart.
 - Status: schema+helpers+15 tests, crawler (robots-aware, JSON-LD-first),
   /prices hub+methodology live, [peptide] pages template (build on data),
   MCP peptide_prices live. Awaiting: real listingUrls → crawl → populate.
+
+## Dogfooding audit (2026-11-08) — estate repos vs wikisites
+
+Estate has 194 repos; ~20 candidates inspected. Consumable TS kits exist
+(cf-worker-utils, starlight-kit family incl. katex/content-guard/multi-site/
+interactive-islands/progress, cross-domain-sync, solid-fx) — NONE consumed
+today; wikisites is 100% third-party deps + hand-rolled equivalents.
+
+BLOCKER for package-level dogfooding: confidentiality rule. A git/npm dep on
+github.com/WyattAu/\* writes the org name into package.json/bun.lock = identity
+leak into the pepwiki-pushed repo. Unblock options (user call):
+a) publish needed kits to npm under neutral scope, consume those
+b) vendor sources with NOTICE (org name inside repo, not in site output)
+c) keep hand-rolled equivalents (current state)
+
+Dogfooded already: crawlkit (audits; rebuilt v6-alpha binary, audited new
+sections 2026-11-08 -> fixes in 3a351657), starlight-sites lineage (wiki
+template), skill-forge conventions (downloadable skills), llms.txt as
+SPEC-CORE projection. Rust kits (validkit/ratelimit/i18n-kit/etc.) NOT
+consumable by a TS stack — correctly not dogfooded.
+
+CrawlKit audit findings fixed: article JSON-LD og svg->png, CSP object-src,
+dead CF beacon directives. Accepted: no twitter:site, SRI exceptions.
