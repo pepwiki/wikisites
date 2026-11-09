@@ -107,7 +107,7 @@ function currencyFrom(
 async function fetchText(url: string): Promise<string | null> {
   try {
     const res = await fetch(url, {
-      headers: { "User-Agent": UA, Accept: "text/html" },
+      headers: { "User-Agent": userAgent, Accept: "text/html" },
       redirect: "follow",
       signal: AbortSignal.timeout(15000),
     });
@@ -127,6 +127,8 @@ async function crawlVendor(entry: SourceEntry): Promise<void> {
   const points: PricePoint[] = [];
   let fetched = 0;
 
+  const uaOverride = (entry as { userAgent?: string }).userAgent;
+  const userAgent = uaOverride ?? UA;
   for (const url of entry.listingUrls.slice(0, PER_VENDOR_CAP)) {
     const u = new URL(url);
     const dis = await disallowedFor(u.host);

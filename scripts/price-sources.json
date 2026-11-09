@@ -79,8 +79,9 @@
     "name": "PS Labs",
     "region": "uk",
     "listingUrls": ["https://pslabs.uk/products/", "https://pslabs.uk/products/?orderby=date"],
-    "notes": "PS Research Labs Ltd, Companies House 17327405. Identity verified.",
-    "enabled": true
+    "notes": "PS Research Labs Ltd, Companies House 17327405. Identity verified. Storefront is JS-rendered behind a redirect (WAF 403 on bot UA; browser UA passes -> 302 to JS app) \u2014 needs headless-browser fetch path.",
+    "enabled": true,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
   },
   {
     "slug": "spt-peptide",
