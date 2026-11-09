@@ -1,0 +1,36 @@
+{
+  "providerSlug": "zentra-peptides",
+  "method": "crawler",
+  "fetchedAt": "2026-11-09T00:27:45.240Z",
+  "notes": "Crawled 2 listing URLs, JSON-LD only.",
+  "points": [
+    {
+      "providerSlug": "zentra-peptides",
+      "peptideSlug": "bpc-157",
+      "peptideName": "BPC-157",
+      "form": "vial",
+      "sizeMg": 5,
+      "price": 15.95,
+      "currency": "GBP",
+      "inStock": true,
+      "url": "https://zentra-peptides.com/product/bpc-157/",
+      "fetchedAt": "2026-11-09T00:27:39.099Z",
+      "source": "crawler",
+      "shippingNote": ""
+    },
+    {
+      "providerSlug": "zentra-peptides",
+      "peptideSlug": "bpc-157",
+      "peptideName": "BPC-157",
+      "form": "vial",
+      "sizeMg": 10,
+      "price": 26.49,
+      "currency": "GBP",
+      "inStock": true,
+      "url": "https://zentra-peptides.com/product/bpc-157/",
+      "fetchedAt": "2026-11-09T00:27:39.101Z",
+      "source": "crawler",
+      "shippingNote": ""
+    }
+  ]
+}

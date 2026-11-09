@@ -73,5 +73,32 @@
     "region": "uk",
     "listingUrls": [],
     "notes": "Same identity check required before enabling."
+  },
+  {
+    "slug": "ps-labs",
+    "name": "PS Labs",
+    "region": "uk",
+    "listingUrls": ["https://pslabs.uk/products/", "https://pslabs.uk/products/?orderby=date"],
+    "notes": "PS Research Labs Ltd, Companies House 17327405. Identity verified.",
+    "enabled": true
+  },
+  {
+    "slug": "spt-peptide",
+    "name": "SPT Peptide",
+    "region": "uk",
+    "listingUrls": ["https://sptpeptide.com/shop", "https://sptpeptide.com/categories/metabolic"],
+    "notes": "SPT Products Limited, Companies House 17328366. Identity verified. Custom shop (not Woo) \u2014 extraction may be low-confidence.",
+    "enabled": true
+  },
+  {
+    "slug": "zentra-peptides",
+    "name": "Zentra Peptides",
+    "region": "uk",
+    "listingUrls": [
+      "https://zentra-peptides.com/product/bpc-157/",
+      "https://zentra-peptides.com/product-category/research-compounds/"
+    ],
+    "notes": "Zentra Brands Limited, Companies House 17212121. Identity verified (virtual office noted). WooCommerce variable products.",
+    "enabled": true
   }
 ]
