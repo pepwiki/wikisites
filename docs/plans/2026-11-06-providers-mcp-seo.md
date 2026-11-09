@@ -114,3 +114,12 @@ dead CF beacon directives. Accepted: no twitter:site, SRI exceptions.
 - Wikisites NOT wired to the unpublished package (broken install otherwise).
 - After token: publish -> add dep to packages/workers -> swap rate-limiter +
   security-headers + SWR cache -> guard check -> 599 tests -> ship.
+
+## Vendor onboarding (2026-11-09)
+
+- Onboarded via listing bar (Companies House verified): PS Labs (17327405),
+  SPT Peptide (17328366), Zentra Peptides (17212121). Holds documented:
+  CRC Research (peptide-watch listed), UK Chems (mail-drop), Red Panda (anon).
+- Crawls: zenta→2 pts (BPC-157 5mg £15.95/3.19, 10mg £26.49/2.65); ps-labs 403
+  WAF (manual path); spt custom shop 0 high-conf (needs selectors).
+- /prices/bpc-157/: 3 vendors, 6 observations live. main @ 6bb76105.
