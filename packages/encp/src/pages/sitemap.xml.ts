@@ -1,4 +1,10 @@
 import type { APIRoute } from "astro";
+
+// Prerender into the static build: with output:"static", an APIRoute without
+// this flag never emits a file, so /sitemap.xml 404s in production (found
+// 2026-12-05 — the site's sitemap had never been reachable, blocking
+// discovery of every listed URL).
+export const prerender = true;
 import { getCollection } from "astro:content";
 
 const site = "https://encyclopeptide.com";
