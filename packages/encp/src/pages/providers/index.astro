@@ -9,6 +9,10 @@ const providers = (await getCollection("providers")) as {
 }[];
 
 // Verified first, then by review count desc, then alphabetical.
+// Page-level freshness: the newest provider review date, rendered under the
+// title (the kp_ecom playbook pattern — visible freshness synced to data).
+const lastReviewed = providers.map((p) => p.data.lastReviewed).reduce((a, b) => (b > a ? b : a));
+
 const ranked = [...providers].sort((a, b) => {
   const av = a.data.verification.score ?? -1;
   const bv = b.data.verification.score ?? -1;
@@ -43,6 +47,9 @@ const itemListJsonLd = {
 
   <section class="py-10">
     <p class="mono-label mb-3">index / providers</p>
+    <p class="text-xs text-[var(--lab-ink-muted)] mb-2">
+      Index last reviewed: {lastReviewed.toISOString().slice(0, 10)} · verification batch #1 in progress
+    </p>
     <h1 class="text-4xl font-bold tracking-tight text-[var(--lab-ink)] mb-4">
       Peptide Provider Comparison — Evidence-Graded Supplier Index
     </h1>

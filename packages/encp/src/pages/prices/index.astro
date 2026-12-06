@@ -5,6 +5,8 @@ import { pricePerMg, type PriceFile } from "@wikisites/shared";
 
 const files = (await getCollection("prices")) as { id: string; data: PriceFile }[];
 const points = files.flatMap((f) => f.data.points);
+// Page-level freshness: the newest observation date across all price points.
+const lastObserved = points.map((p) => p.fetchedAt).reduce((a, b) => (b > a ? b : a));
 
 const peptides = new Map<
   string,
@@ -58,6 +60,9 @@ const faqJsonLd = {
     <h1 class="text-4xl font-bold tracking-tight text-[var(--lab-ink)] mb-4">
       Peptide Price Index
     </h1>
+    <p class="text-xs text-[var(--lab-ink-muted)]">
+      Prices observed through: {lastObserved.toISOString().slice(0, 10)} · crawler runs continuously
+    </p>
     <p class="text-lg text-[var(--lab-ink-muted)] max-w-3xl mb-3">
       Observed prices for research peptides, per supplier, vial size and region. Every row carries
       the date it was observed and the exact product page it came from. We rank within a single vial
