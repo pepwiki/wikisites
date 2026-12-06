@@ -6,8 +6,10 @@ import {
   priceSpread,
   groupBySize,
   observationDates,
+  gradeFromScore,
   type PriceFile,
   type PricePoint,
+  type Provider,
 } from "@wikisites/shared";
 
 export async function getStaticPaths() {
@@ -21,13 +23,53 @@ export async function getStaticPaths() {
     }
   }
   // One page per peptide that has observations; nothing built without data.
+  const providers = (await getCollection("providers")) as unknown as {
+    slug: string;
+    data: Provider;
+  }[];
+  const providerBySlug = new Map(providers.map((p) => [p.slug, p.data]));
   return [...byPeptide.entries()].map(([slug, v]) => ({
     params: { peptide: slug },
-    props: { name: v.name, points: v.points },
+    props: { name: v.name, points: v.points, providerBySlug },
   }));
 }
 
-const { name, points } = Astro.props as { name: string; points: PricePoint[] };
+const { name, points, providerBySlug } = Astro.props as {
+  name: string;
+  points: PricePoint[];
+  providerBySlug: Map<string, Provider>;
+};
+
+// Evidence-first ordering: providers with a confirmed verification grade rank
+// above unverified ones; within each tier, price per mg decides. Grade null =
+// verification in progress (the rubric is public on /providers/methodology).
+const evidenceTier = (slug: string): number => {
+  const prov = providerBySlug.get(slug);
+  if (!prov) return 1;
+  const grade = prov.verification.grade ?? gradeFromScore(prov.verification.score);
+  if (prov.verification.status === "verified" && grade) return 0;
+  return 1;
+};
+const evidenceBadge = (slug: string): string => {
+  const prov = providerBySlug.get(slug);
+  // Scraped-but-not-yet-assessed suppliers (the common case while batch #1
+  // runs) say so plainly — the assessed/watch-list split is the point.
+  if (!prov) return "not yet assessed";
+  const grade = prov.verification.grade ?? gradeFromScore(prov.verification.score);
+  if (prov.verification.status === "verified" && grade) return `grade ${grade}`;
+  if (prov.verification.status === "in-progress") return "verification in progress";
+  return "unverified";
+};
+const testingDepth = (slug: string): string[] => {
+  const t = providerBySlug.get(slug)?.testing;
+  if (!t) return [];
+  const marks: string[] = [];
+  if (t.msIdentity) marks.push("MS identity");
+  if (t.heavyMetals) marks.push("heavy metals");
+  if (t.endotoxin) marks.push("endotoxin");
+  if (t.sterility) marks.push("sterility");
+  return marks;
+};
 const spreads = ["GBP", "USD", "EUR"]
   .map((c) => priceSpread(points, c as never))
   .filter((s) => s !== null);
@@ -144,7 +186,9 @@ const itemListJsonLd = {
     {
       sizes.map(([size, rows]) => (
         <div class="mb-8">
-          <h3 class="mono-label mb-2">{size} mg vials — ranked by observed price per mg</h3>
+          <h3 class="mono-label mb-2">
+            {size} mg vials — ranked by evidence grade, then observed price per mg
+          </h3>
           <div class="overflow-x-auto rounded-xl border border-[var(--lab-line)]">
             <table class="w-full text-sm min-w-[720px]">
               <thead class="bg-[var(--lab-base)] text-left">
@@ -158,49 +202,63 @@ const itemListJsonLd = {
                 </tr>
               </thead>
               <tbody class="divide-y divide-[var(--lab-line)]">
-                {rows.map((p) => (
-                  <tr class="hover:bg-[var(--lab-surface)]">
-                    <td class="px-4 py-3">
-                      <a
-                        href={`/providers/${p.providerSlug}/`}
-                        class="font-medium text-[var(--lab-ink)] hover:text-[var(--lab-accent)] hover:underline"
+                {[...rows]
+                  .sort((a, b) => {
+                    const ta = evidenceTier(a.providerSlug);
+                    const tb = evidenceTier(b.providerSlug);
+                    if (ta !== tb) return ta - tb;
+                    return pricePerMg(a) - pricePerMg(b);
+                  })
+                  .map((p) => (
+                    <tr class="hover:bg-[var(--lab-surface)]">
+                      <td class="px-4 py-3">
+                        <a
+                          href={`/providers/${p.providerSlug}/`}
+                          class="font-medium text-[var(--lab-ink)] hover:text-[var(--lab-accent)] hover:underline"
+                        >
+                          {p.providerSlug}
+                        </a>
+                        {evidenceBadge(p.providerSlug) && (
+                          <span class="mono-label block text-[10px] text-[var(--lab-ink-muted)]">
+                            {evidenceBadge(p.providerSlug)}
+                            {testingDepth(p.providerSlug).length > 0 &&
+                              ` · ${testingDepth(p.providerSlug).join(", ")}`}
+                          </span>
+                        )}
+                      </td>
+                      <td class="px-4 py-3 text-[var(--lab-ink-muted)]">
+                        {p.currency} {p.price.toFixed(2)}
+                      </td>
+                      <td
+                        class="px-4 py-3 text-[var(--lab-ink)]"
+                        style="font-family: var(--font-data);"
                       >
-                        {p.providerSlug}
-                      </a>
-                    </td>
-                    <td class="px-4 py-3 text-[var(--lab-ink-muted)]">
-                      {p.currency} {p.price.toFixed(2)}
-                    </td>
-                    <td
-                      class="px-4 py-3 text-[var(--lab-ink)]"
-                      style="font-family: var(--font-data);"
-                    >
-                      {p.currency} {pricePerMg(p).toFixed(2)}/mg
-                    </td>
-                    <td class="px-4 py-3">
-                      {p.inStock === null ? (
-                        <span class="mono-label">unchecked</span>
-                      ) : p.inStock ? (
-                        <span class="badge">in stock</span>
-                      ) : (
-                        <span class="badge-warn badge">out</span>
-                      )}
-                    </td>
-                    <td class="px-4 py-3 text-[var(--lab-ink-muted)]">
-                      {p.fetchedAt.toISOString().slice(0, 10)}
-                    </td>
-                    <td class="px-4 py-3">
-                      <a
-                        href={p.url}
-                        rel="nofollow noopener"
-                        target="_blank"
-                        class="text-[var(--lab-accent)] hover:underline"
-                      >
-                        product page
-                      </a>
-                    </td>
-                  </tr>
-                ))}
+                        {p.currency} {pricePerMg(p).toFixed(2)}/mg
+                      </td>
+                      <td class="px-4 py-3">
+                        {p.inStock === null ? (
+                          <span class="mono-label">unchecked</span>
+                        ) : p.inStock ? (
+                          <span class="badge">in stock</span>
+                        ) : (
+                          <span class="badge-warn badge">out</span>
+                        )}
+                      </td>
+                      <td class="px-4 py-3 text-[var(--lab-ink-muted)]">
+                        {p.fetchedAt.toISOString().slice(0, 10)}
+                      </td>
+                      <td class="px-4 py-3">
+                        <a
+                          href={p.url}
+                          rel="nofollow noopener"
+                          target="_blank"
+                          class="text-[var(--lab-accent)] hover:underline"
+                        >
+                          product page
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
               </tbody>
             </table>
           </div>
