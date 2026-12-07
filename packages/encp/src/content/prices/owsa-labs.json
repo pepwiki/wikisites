@@ -1,7 +1,7 @@
 {
   "providerSlug": "owsa-labs",
   "method": "crawler",
-  "fetchedAt": "2026-11-08T10:25:12.547Z",
+  "fetchedAt": "2026-12-07T20:31:41.048Z",
   "notes": "Crawled 2 listing URLs, JSON-LD only.",
   "points": [
     {
@@ -10,25 +10,25 @@
       "peptideName": "BPC-157",
       "form": "vial",
       "sizeMg": 5,
-      "price": 12.99,
+      "price": 14.99,
       "currency": "GBP",
       "inStock": true,
       "url": "https://owsa-labs.com/product/bpc-157/",
-      "fetchedAt": "2026-11-08T10:24:56.355Z",
+      "fetchedAt": "2026-12-07T20:31:35.992Z",
       "source": "crawler",
       "shippingNote": ""
     },
     {
       "providerSlug": "owsa-labs",
       "peptideSlug": "bpc-157",
-      "peptideName": "&lt;p class=\"owsa-mb-note\"&gt;&lt;b&gt;Multi-buy:&lt;/b&gt; buy any 2 eligible items and save 5%, 3 save 10%, 4 or more save 15%. Discount applied in your basket. See &lt;a href=\"/offers/\"&gt;Offers&lt;/a&gt; for which items count.&lt;/p&gt;",
+      "peptideName": "&lt;p class=\"owsa-mb-note\"&gt;&lt;b&gt;Multi-buy:&lt;/b&gt; 5% off 2 eligible items, 10% off 3, 15% off 4, 20% off 5 to 7, 25% off 8 or more, applied in your basket until 31 December 2026. See &lt;a href=\"/offers/\"&gt;Offers&lt;/a&gt; for which items count.&lt;/p&gt;",
       "form": "vial",
       "sizeMg": 10,
       "price": 26.99,
       "currency": "GBP",
       "inStock": true,
       "url": "https://owsa-labs.com/product/bpc-157/",
-      "fetchedAt": "2026-11-08T10:24:56.631Z",
+      "fetchedAt": "2026-12-07T20:31:35.994Z",
       "source": "crawler",
       "shippingNote": ""
     }
