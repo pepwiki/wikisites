@@ -95,6 +95,7 @@
     "@tailwindcss/vite": "^4.3.0",
     "force-graph": "^1.51.4",
     "katex": "^0.17.0",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "zod": "^3.24.0"
   }
 }

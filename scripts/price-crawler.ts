@@ -104,7 +104,7 @@ function currencyFrom(
   return null;
 }
 
-async function fetchText(url: string): Promise<string | null> {
+async function fetchText(url: string, userAgent: string): Promise<string | null> {
   try {
     const res = await fetch(url, {
       headers: { "User-Agent": userAgent, Accept: "text/html" },
@@ -136,7 +136,7 @@ async function crawlVendor(entry: SourceEntry): Promise<void> {
       console.log(`    robots-disallowed, skipped: ${url}`);
       continue;
     }
-    const html = await fetchText(url);
+    const html = await fetchText(url, userAgent);
     fetched++;
     if (html == null) continue;
 
