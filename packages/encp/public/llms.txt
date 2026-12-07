@@ -27,4 +27,5 @@
 
 - [Provider comparison](https://encyclopeptide.com/providers/) — evidence-graded supplier index: certificates confirmed at issuing labs, testing breadth, normalized price-per-mg, dated review history. Placement is earned by evidence; no rank can be purchased.
 - [Per-compound supplier rankings](https://encyclopeptide.com/prices/) — for each tracked peptide: every observed supplier listing ranked by evidence grade, then price per mg, with COA/testing depth per supplier and "not yet assessed" transparency for the rest.
+- [Price data export](https://encyclopeptide.com/prices/export.csv) — every observed price point as CSV (provider, peptide, size, price, price-per-mg, stock, observation date, source URL).
 - Supplier assessment requests: providers@encyclopeptide.com (subject "supplier assessment") — the rubric is public on /providers/methodology/.
