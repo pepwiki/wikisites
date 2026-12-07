@@ -87,7 +87,7 @@ interactive-islands/progress, cross-domain-sync, solid-fx) — NONE consumed
 today; wikisites is 100% third-party deps + hand-rolled equivalents.
 
 BLOCKER for package-level dogfooding: confidentiality rule. A git/npm dep on
-github.com/WyattAu/\* writes the org name into package.json/bun.lock = identity
+the estate org's GitHub remote writes the org name into package.json/bun.lock = identity
 leak into the pepwiki-pushed repo. Unblock options (user call):
 a) publish needed kits to npm under neutral scope, consume those
 b) vendor sources with NOTICE (org name inside repo, not in site output)
