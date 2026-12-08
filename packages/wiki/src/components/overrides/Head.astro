@@ -5,26 +5,26 @@ const canonicalURL = Astro.url.href;
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": title,
-  "description": description || "",
-  "url": canonicalURL,
-  "author": {
+  headline: title,
+  description: description || "",
+  url: canonicalURL,
+  author: {
     "@type": "Organization",
-    "name": "Wikipept Contributors"
+    name: "Wikipept Contributors",
   },
-  "publisher": {
+  publisher: {
     "@type": "Organization",
-    "name": "Wikipept",
-    "url": "https://wikipept.com",
-    "logo": {
+    name: "Wikipept",
+    url: "https://wikipept.com",
+    logo: {
       "@type": "ImageObject",
-      "url": "https://wikipept.com/icon.svg"
-    }
+      url: "https://wikipept.com/icon.svg",
+    },
   },
-  "mainEntityOfPage": {
+  mainEntityOfPage: {
     "@type": "WebPage",
-    "@id": canonicalURL
-  }
+    "@id": canonicalURL,
+  },
 };
 
 const entry = Astro.locals.starlightRoute.entry;
@@ -34,8 +34,54 @@ if (entry.data.date) {
 if (entry.data.lastUpdated) {
   articleSchema.dateModified = String(entry.data.lastUpdated);
 }
+
+// Learn pages: the lesson markup the traversal/search surfaces lack.
+// BreadcrumbList (Home -> Learn -> page) + LearningResource (the type Google
+// reads for education rich results; no peptide-education competitor marks
+// its lessons this way). Gated to the learn/ collection.
+const isLearn = String(entry.id).startsWith("learn/");
+const breadcrumbSchema = isLearn
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://wikipept.com/" },
+        { "@type": "ListItem", position: 2, name: "Learn", item: "https://wikipept.com/learn/" },
+        { "@type": "ListItem", position: 3, name: title },
+      ],
+    }
+  : null;
+const learningSchema = isLearn
+  ? {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: title,
+      description: description || "",
+      url: canonicalURL,
+      learningResourceType: "Lesson",
+      educationalLevel: "intermediate",
+      teaches: title,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      provider: {
+        "@type": "Organization",
+        name: "Wikipept",
+        url: "https://wikipept.com",
+      },
+    }
+  : null;
 ---
 
-{Astro.locals.starlightRoute.head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+{
+  Astro.locals.starlightRoute.head.map(({ tag: Tag, attrs, content }) => (
+    <Tag {...attrs} set:html={content} />
+  ))
+}
 
 <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+{
+  breadcrumbSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  )
+}
+{learningSchema && <script type="application/ld+json" set:html={JSON.stringify(learningSchema)} />}
