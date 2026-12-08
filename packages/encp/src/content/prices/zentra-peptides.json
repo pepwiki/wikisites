@@ -1,7 +1,7 @@
 {
   "providerSlug": "zentra-peptides",
   "method": "crawler",
-  "fetchedAt": "2026-12-07T20:31:55.375Z",
+  "fetchedAt": "2026-12-08T05:44:07.713Z",
   "notes": "Crawled 2 listing URLs, JSON-LD only.",
   "points": [
     {
@@ -14,7 +14,7 @@
       "currency": "GBP",
       "inStock": true,
       "url": "https://zentra-peptides.com/product/bpc-157/",
-      "fetchedAt": "2026-12-07T20:31:50.329Z",
+      "fetchedAt": "2026-12-08T05:44:02.671Z",
       "source": "crawler",
       "shippingNote": ""
     },
@@ -28,7 +28,7 @@
       "currency": "GBP",
       "inStock": true,
       "url": "https://zentra-peptides.com/product/bpc-157/",
-      "fetchedAt": "2026-12-07T20:31:50.331Z",
+      "fetchedAt": "2026-12-08T05:44:02.672Z",
       "source": "crawler",
       "shippingNote": ""
     }
