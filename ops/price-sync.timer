@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekly price-observation sync for the encyclopeptide price index
+
+[Timer]
+OnCalendar=Mon *-*-* 04:20:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

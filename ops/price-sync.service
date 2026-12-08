@@ -1,0 +1,6 @@
+[Unit]
+Description=Run the wikisites price crawler and sync fresh observations
+
+[Service]
+Type=oneshot
+ExecStart=/home/wyatt/dev/src/forgejo.wyattau.com/KP/wikisites/scripts/price-sync.sh
