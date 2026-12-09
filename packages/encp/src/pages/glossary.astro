@@ -71,5 +71,501 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </dd>
       </dl>
     </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        A
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Acetate salt</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          A peptide counterion form using acetate instead of TFA, produced by ion-exchange after
+          cleavage. Acetate salts suit applications sensitive to trifluoroacetate and typically
+          report higher peptide content.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Adsorption</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Peptide binding to container surfaces (glass and especially certain plastics), which
+          reduces effective concentration — most significant at low concentrations. Diluent choice
+          and material selection mitigate it.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Aggregation</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Self-association of peptide molecules into multimers or visible particulates, accelerated
+          by agitation, freeze-thaw, and concentration. Aggregation reduces effective concentration
+          and is visible as haze or precipitate in reconstituted solution.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Agonist</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          A compound that activates a receptor. Research peptides span full agonists, partial
+          agonists, and antagonists — the pharmacological class determines what an experimental
+          result means and is documented in the compound&#x27;s literature base.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Aliquoting</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Dividing reconstituted peptide into single-use portions before storage. Repeated
+          freeze-thaw cycles and repeated needle punctures are the two main handling-driven
+          degradation routes; aliquoting addresses both.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Amino acid analysis</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          A destructive compositional analysis confirming the amino-acid ratio of a peptide
+          hydrolysate. Less common than LC-MS on research COAs but the classical method for
+          quantifying peptide content.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        B
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Bacteriostatic water</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Sterile water containing 0.9% benzyl alcohol, which inhibits bacterial growth in multi-use
+          vials. The default reconstitution solvent for research peptides intended to be drawn from
+          more than once; sterile (non-bac) water is single-use only once opened.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Bioavailability</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The fraction of a compound reaching systemic circulation. Oral bioavailability of most
+          research peptides is very low due to gastric and first-pass degradation, which is why
+          lyophilized research formats exist for non-oral laboratory routes.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Boc chemistry</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          An older SPPS protection scheme using acid-labile Boc groups removed with TFA, performed
+          under stronger acidic conditions than Fmoc. Some sequences still specify Boc routes;
+          residual TFA and side-chain protection profiles differ from Fmoc products.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        C
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">C-terminal amidation</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Conversion of the C-terminal acid to an amide (—CONH2). Many native bioactive peptides are
+          C-terminally amidated, and the amide is often required for receptor activity. A product
+          described as &quot;amidated&quot; differs chemically from its free-acid counterpart even
+          at identical amino-acid sequence.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Cake appearance</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The physical structure of lyophilized powder in the vial. A uniform, intact cake indicates
+          controlled lyophilization; collapsed or shrunken cakes suggest process excursions. Cake
+          appearance is a quality signal visible without instrumentation.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Certificate of Analysis</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The batch-specific testing document: product identity, batch number, HPLC purity with
+          chromatogram, mass-spec identity, and often net content, water, and appearance. A COA is
+          only as trustworthy as its independence — third-party testing by a lab without synthesis
+          involvement is the standard the market checks for.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Chromatogram</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The detector trace of an HPLC run: peaks plotted against time. Reading a chromatogram —
+          target peak height, impurity peaks, baseline — is the skill behind verifying any
+          vendor&#x27;s purity claim, which is why publishing full chromatograms rather than a bare
+          percentage is the stronger trust signal.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Cleavage</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The final synthesis step: the completed chain is released from the resin and side-chain
+          protecting groups are removed, typically with a TFA-based cocktail. Cleavage conditions
+          and scavenger choice affect residual-solvent and impurity profiles reported on the COA.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">COA</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Shorthand for Certificate of Analysis — see the full entry. The practical checklist when
+          reading one: batch number matching the vial label, third-party lab identity, HPLC purity
+          with chromatogram, mass-spec identity confirmation, and test date.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Concentration calculation</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Concentration = net peptide mass ÷ reconstitution volume. The calculation must use net
+          peptide content (from the COA), not gross vial weight — the single most common handling
+          error when comparing vendor formats with different salt forms and fillers.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Counterion</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The small ion paired with a charged peptide in salt form. Counterions (TFA, acetate, HCl,
+          ammonium) contribute mass, affect solubility, and are reported on COAs — identical peptide
+          sequences in different salt forms are chemically distinct products.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Cyclization</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Formation of a ring within a peptide — most commonly via a disulfide bridge between two
+          cysteines, or head-to-tail backbone cyclization. Correct ring closure is critical to
+          activity: linearized (reduced) or mis-cyclized material fails at the receptor regardless
+          of purity percentage.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        D
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Deletion sequence</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          An impurity missing one or more amino acids, created when a coupling step fails to go to
+          completion. Deletion sequences are the principal reason synthesis quality varies between
+          manufacturers and why mass-spec identity checks accompany HPLC purity figures.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Disulfide bridge</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          A covalent S–S bond between two cysteine residues that fixes a peptide&#x27;s folded
+          conformation. Oxidation state matters: oxytocin-class peptides require correct intra-chain
+          disulfides, and reduced or scrambled disulfide isomers are a known impurity class.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        E
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Endotoxin</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Lipopolysaccharide from gram-negative bacteria, measured in EU/mL by LAL assay. Research
+          peptides are not manufactured to pharmaceutical sterility, but low endotoxin reporting
+          distinguishes cleaner lots and matters for sensitive cell-based research.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Epimerization</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Inversion of chirality at an amino acid during coupling (most commonly at activated
+          residues). A D-epimer has the same mass as the target peptide, so HPLC retention — not
+          mass alone — is required to detect it. This is why mass-spec identity plus RP-HPLC purity
+          together are the minimum specification.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">ESI</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Electrospray ionization — the soft ionization method used in LC-MS for peptides, producing
+          multiply-charged ions that the instrument deconvolutes to the molecular mass.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        F
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Fmoc chemistry</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The standard SPPS protection scheme: the Fmoc group protects each amino acid&#x27;s
+          N-terminus and is removed with piperidine between coupling steps. Base-labile Fmoc
+          chemistry replaced the older acid-labile Boc approach in most modern production.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Freeze-thaw cycles</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Repeated freezing and thawing of reconstituted peptide, which accelerates degradation and
+          aggregation. Lyophilized material tolerates years frozen; reconstituted material does not
+          tolerate repeated temperature cycling.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        H
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Half-life</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The time for half of an administered compound to remain in a system. Research peptides
+          span minutes (native Ghk-Cu fragments) to weeks (PEGylated or fatty-acid-derivatized
+          constructs). Half-life drives experimental design — dosing intervals in protocols are
+          derived from it.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">HPLC</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          High-performance liquid chromatography — the primary purity measurement for peptides.
+          Reverse-phase (RP-)HPLC separates species by hydrophobicity; the reported purity
+          percentage is the target peak&#x27;s area relative to all detected peaks at the detection
+          wavelength (commonly 214 or 220 nm).
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        I
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Inert conditions</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Manufacturing and vial-sealing under oxygen- and moisture-excluded atmosphere (nitrogen or
+          argon). Oxidation and moisture are the two principal degradation routes for lyophilized
+          peptides, so inert sealing extends real-world shelf life.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        K
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Karl Fischer</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The titration method for quantifying residual water in lyophilized products. Reported as a
+          percentage on the COA; lower residual water extends shelf life.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        L
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">LAL assay</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The Limulus Amebocyte Lysate test — the standard endotoxin detection method. COAs that
+          report endotoxin demonstrate a higher manufacturing standard; those that do not are the
+          norm for research-grade material.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">LC-MS</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Liquid chromatography coupled to mass spectrometry: separates species by HPLC then
+          measures each peak&#x27;s mass. LC-MS confirms that the main HPLC peak is the intended
+          molecule (identity) and characterizes impurities that mass alone would miss.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        M
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">MALDI</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Matrix-assisted laser desorption ionization — an alternative MS ionization method
+          producing predominantly singly-charged ions; used for rapid molecular-mass confirmation of
+          synthetic peptides.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Mannitol</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          A sugar-alcohol excipient sometimes added to lyophilized peptide vials as a bulking agent
+          to improve cake appearance and solubility. Mannitol-containing products report lower
+          peptide content per gross milligram — the COA states whether it is present.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Mass spectrometry</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The family of techniques measuring molecular mass by ion-to-charge ratio. For peptides, MS
+          confirms the observed mass matches the theoretical mass of the intended sequence within
+          instrument tolerance.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Molecular mass</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The calculated mass of a peptide&#x27;s sequence. Every COA&#x27;s mass-spec section
+          compares observed against theoretical mass; agreement within instrument tolerance confirms
+          identity, while disagreement indicates sequence errors, salt forms, or modifications.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        N
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">N-terminal acetylation</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Capping of the N-terminus with an acetyl group. Acetylation removes the terminal positive
+          charge, frequently increasing metabolic stability and sometimes altering activity relative
+          to the free N-terminus. The specification should state which form is supplied.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Net weight</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The mass of actual peptide in a vial after subtracting counterions, water, and residuals —
+          as opposed to gross fill weight. COAs report net peptide content; sourcing that publishes
+          net figures removes the largest ambiguity in cross-vendor comparison.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        O
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Off-target</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Activity at receptors or systems other than the intended target. Off-target profiles are a
+          core differentiator between well-studied and understudied compounds, and a reason the same
+          purity percentage can describe very different research-grade materials.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Oxidation sensitivity</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Susceptibility to oxidative degradation — significant for peptides containing methionine,
+          cysteine, or tryptophan. Oxidation-sensitive compounds demand inert sealing,
+          antioxidant-free diluents, and light-protected storage; the COA and product page should
+          carry the handling note.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        P
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Peptide content</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The fraction of a vial&#x27;s powder that is actual peptide, as opposed to counterions,
+          water, and residual solvents. Net peptide content typically runs 70–90% for TFA salts —
+          meaning a 5 mg gross vial may contain 3.5–4.5 mg peptide. Any mass calculation that
+          ignores peptide content overstates the amount.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Purity percentage</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The target peak&#x27;s area percentage within an HPLC chromatogram. It measures the
+          mixture&#x27;s composition, not identity, potency, or sterility — a 99% purity figure
+          without mass-spec identity confirmation describes a very pure unknown.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        R
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Receptor binding</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The affinity (often reported as Ki or EC50) with which a peptide binds its target
+          receptor. Binding data is the mechanism evidence behind every research claim — peptides
+          with published receptor-binding studies are better characterized than those with vendor
+          claims alone.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Reconstitution</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Dissolving a lyophilized peptide in a solvent to a known concentration. Standard research
+          practice uses bacteriostatic water for multi-use vials; the reconstitution maths (mass ÷
+          volume = concentration) determines every downstream measurement.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Research use only</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The regulatory classification marking material as neither a drug, supplement, nor cosmetic
+          — supplied solely for laboratory research. RUO status defines the entire compliance frame
+          of the supply chain: purchaser verification, no human-use claims, and documentation
+          discipline.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Resin</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The insoluble polymer support on which a peptide is assembled during solid-phase
+          synthesis. Resin type (Rink amide for C-terminal amides, Wang for acids) determines the
+          peptide&#x27;s C-terminal chemistry — a detail visible in the product specification.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Retention time</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The time a compound takes to elute from an HPLC column. Retention time is compound- and
+          method-specific; it identifies the peak when the method is fixed and shifts with column,
+          gradient, and instrument — which is why COAs include the chromatogram, not just a number.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">RP-HPLC</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Reverse-phase HPLC: the stationary phase is non-polar and species elute as the solvent
+          becomes more organic. The standard purity method for peptides; a single sharp peak at the
+          expected retention time with a stated area percentage is the COA&#x27;s core evidence.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        S
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Scavenger</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Reagents added to cleavage cocktails that trap reactive side-chain protecting-group
+          fragments. Scavenger choice influences residual impurities; their absence can leave
+          alkylated side-products detectable by HPLC.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Selectivity</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          A compound&#x27;s preference for its target receptor over related receptors. Off-target
+          activity confounds research interpretation; well-characterized compounds publish
+          selectivity profiles, poorly characterized ones cannot.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Shelf life</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The period a lyophilized peptide retains its specification: typically years at −20 °C
+          frozen, months refrigerated, and days-to-weeks reconstituted refrigerated. Stability is
+          compound-specific; the COA and product page carry the storage parameters.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Solid-phase peptide synthesis</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The dominant peptide manufacturing method: amino acids are assembled stepwise on an
+          insoluble resin support, allowing excess reagents to be washed away between coupling
+          steps. Quality of SPPS (reagent freshness, coupling chemistry, resin loading) directly
+          determines the deletion-sequence profile of the final product.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        T
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">TFA salt</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          The most common peptide counterion form: trifluoroacetate pairs ionically with the peptide
+          from TFA cleavage. TFA salts are standard for research use; residual TFA content is a
+          specification line, and the salt adds mass beyond the peptide itself.
+        </dd>
+        <dt class="font-semibold text-[var(--lab-ink)]">Truncation sequence</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          A fragment of the intended peptide, typically produced by chain termination or cleavage
+          during synthesis or handling. Reported alongside deletion sequences in COA impurity
+          tables.
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2
+        class="text-2xl font-semibold mb-4 text-[var(--lab-ink)] border-b border-[var(--lab-line)] pb-2"
+      >
+        W
+      </h2>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-[var(--lab-ink)]">Water content</dt>
+        <dd class="text-[var(--lab-ink-muted)] ml-4">
+          Residual water in lyophilized peptide, measured by Karl Fischer titration. Water content
+          drives long-term stability: lower is better for shelf life, and COAs reporting Karl
+          Fischer values indicate a manufacturer tracking degradation variables.
+        </dd>
+      </dl>
+    </section>
   </div>
 </BaseLayout>
