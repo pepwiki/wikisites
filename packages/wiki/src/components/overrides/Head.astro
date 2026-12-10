@@ -59,7 +59,7 @@ const learningSchema = isLearn
       description: description || "",
       url: canonicalURL,
       learningResourceType: "Lesson",
-      educationalLevel: "intermediate",
+      educationalLevel: (entry.data as { difficulty?: string }).difficulty ?? "intermediate",
       teaches: title,
       inLanguage: "en",
       isAccessibleForFree: true,

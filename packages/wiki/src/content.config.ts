@@ -2,10 +2,13 @@ import { defineCollection } from "astro:content";
 import { docsLoader, i18nLoader } from "@astrojs/starlight/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const docs = defineCollection({
   loader: docsLoader(),
-  schema: docsSchema(),
+  // difficulty: carried by 37 learn files; preserved so the LearningResource
+  // schema can map it to educationalLevel instead of guessing.
+  schema: docsSchema({ extend: z.object({ difficulty: z.string().optional() }) }),
 });
 
 const i18n = defineCollection({
